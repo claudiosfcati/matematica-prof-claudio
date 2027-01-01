@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matemática do Prof. Claudio — Conteúdos por Assunto</title>
+<meta name="description" content="Conteúdos de Matemática organizados por assunto, com listas de exercícios, aulas e avaliações.">
+<style>
+:root{--fundo:#eef1f8;--cartao:#fff;--texto:#141d33;--suave:#5b657d;--linha:#dde3f0;--azul:#2456c8;--azul2:#12275e;--verde:#0e7c5b;--amarelo:#f5b301}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--fundo);color:var(--texto)}
+header{color:#fff;padding:52px 20px 44px;background:
+  radial-gradient(700px 320px at 85% -60px,rgba(245,179,1,.45),transparent 60%),
+  radial-gradient(800px 380px at 5% 0,rgba(56,189,248,.45),transparent 60%),
+  linear-gradient(135deg,#0d1d4d,#2456c8 70%,#3b82f6)}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+.simbolos{font-size:19px;letter-spacing:10px;opacity:.9;margin-bottom:14px;font-weight:600}
+header h1{margin:0 0 10px;font-size:clamp(30px,5vw,48px);line-height:1.08;letter-spacing:-.5px}
+header p{margin:0;opacity:.94;max-width:700px;line-height:1.6;font-size:17px}
+.numeros{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.numero{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);border-radius:14px;padding:12px 18px;backdrop-filter:blur(4px)}
+.numero b{display:block;font-size:24px;line-height:1.1}
+.numero span{font-size:13px;opacity:.9}
+.barra{position:sticky;top:0;z-index:20;background:rgba(238,241,248,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha);padding:14px 0 12px}
+.busca{max-width:1140px;margin:0 auto;padding:0 16px}
+.busca input{width:100%;padding:15px 18px;font-size:17px;border:2px solid var(--linha);border-radius:14px;background:#fff;box-shadow:0 2px 10px rgba(18,39,94,.06)}
+.busca input:focus{outline:none;border-color:var(--azul)}
+.abas{display:flex;gap:8px;flex-wrap:wrap;margin:12px auto 0;max-width:1140px;padding:0 16px}
+.aba{border:2px solid var(--linha);background:#fff;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;font-weight:700;color:var(--texto)}
+.aba:hover{border-color:var(--azul)}
+.aba.ativa{background:var(--azul);color:#fff;border-color:var(--azul)}
+main{max-width:1140px;margin:0 auto;padding:6px 16px 64px}
+.resumo{color:var(--suave);margin:18px 0 2px;font-weight:600}
+h2.assunto{display:flex;align-items:center;gap:12px;font-size:25px;margin:36px 0 16px;color:var(--azul2);letter-spacing:-.3px}
+h2.assunto small{color:var(--suave);font-size:14px;font-weight:600}
+.simbolo{display:inline-flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 8px;border-radius:13px;color:#fff;font-size:16px;font-weight:800;box-shadow:0 6px 14px rgba(18,39,94,.22)}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(262px,1fr));gap:16px}
+.cartao{position:relative;background:var(--cartao);border:1px solid var(--linha);border-radius:18px;padding:18px 18px 16px;cursor:pointer;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.cartao::before{content:"";position:absolute;inset:0 0 auto 0;height:6px;background:var(--cor)}
+.cartao:hover{transform:translateY(-3px);border-color:var(--cor);box-shadow:0 14px 28px rgba(18,39,94,.14)}
+.cartao-topo{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px}
+.chip{font-size:11px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--cor);background:color-mix(in srgb,var(--cor) 12%,white);padding:5px 9px;border-radius:999px}
+.estrela{background:none;border:none;font-size:22px;line-height:1;cursor:pointer;color:#c4cbdd;padding:2px}
+.estrela.fav{color:var(--amarelo)}
+.cartao h3{margin:12px 0 7px;font-size:18px;line-height:1.32;letter-spacing:-.2px}
+.cartao p{margin:0 0 14px;color:var(--suave);font-size:14px;line-height:1.45}
+.abrir{font-weight:800;color:var(--cor);font-size:14px}
+#detalhe{display:none;background:#fff;border:2px solid var(--azul);border-radius:20px;padding:24px;margin:26px 0;box-shadow:0 18px 36px rgba(18,39,94,.14)}
+#detalhe h2{margin:4px 0 6px;font-size:28px;letter-spacing:-.4px}
+.trilha{color:var(--suave);font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.botoes{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.botao{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--azul);color:var(--azul);background:#fff;font:inherit;cursor:pointer}
+.botao.principal{background:var(--verde);border-color:var(--verde);color:#fff}
+.arquivo{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;margin:8px 0}
+.arquivo a{font-weight:700;color:var(--azul2);text-decoration:none;word-break:break-word}
+.tipo{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--verde);white-space:nowrap}
+.vazio{color:var(--suave);background:var(--fundo);border-radius:12px;padding:14px;line-height:1.55}
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:34px 0 6px}
+.passo{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:18px;line-height:1.55}
+.passo b.numero-passo{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:var(--amarelo);color:#3a2a00;margin-bottom:10px}
+.passo code{background:var(--fundo);padding:2px 6px;border-radius:6px;font-size:13px}
+footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14px}
+@media(max-width:560px){.arquivo{flex-direction:column;align-items:flex-start}header{padding:38px 16px 34px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="simbolos">π √ ∑ ∞ Δ θ</div>
+<h1>Matemática do Prof. Claudio</h1>
+<p>Todos os conteúdos organizados por assunto. Selecione um tema para acessar listas de exercícios, materiais e avaliações — ou para enviar um arquivo novo.</p>
+<div class="numeros">
+  <div class="numero"><b>77</b><span>assuntos</span></div>
+  <div class="numero"><b>9</b><span>grandes áreas</span></div>
+  <div class="numero"><b>1 clique</b><span>para abrir cada aula</span></div>
+</div>
+</div></header>
+
+<div class="barra">
+  <div class="busca"><input id="busca" type="search" placeholder="🔎 Buscar assunto… ex.: funções exponenciais, frações, Pitágoras" aria-label="Buscar assunto"></div>
+  <nav class="abas" aria-label="Assuntos"><button class="aba ativa" onclick="trocarAssunto('Todos',this)">Todos</button><button class="aba" onclick="trocarAssunto('Números',this)">Números</button><button class="aba" onclick="trocarAssunto('Álgebra',this)">Álgebra</button><button class="aba" onclick="trocarAssunto('Funções',this)">Funções</button><button class="aba" onclick="trocarAssunto('Geometria',this)">Geometria</button><button class="aba" onclick="trocarAssunto('Trigonometria',this)">Trigonometria</button><button class="aba" onclick="trocarAssunto('Grandezas e Medidas',this)">Grandezas e Medidas</button><button class="aba" onclick="trocarAssunto('Probabilidade e Estatística',this)">Probabilidade e Estatística</button><button class="aba" onclick="trocarAssunto('Matemática Financeira',this)">Matemática Financeira</button><button class="aba" onclick="trocarAssunto('Revisão e Avaliações',this)">Revisão e Avaliações</button><button class="aba" onclick="trocarAssunto('★ Favoritos',this)">★ Favoritos</button></nav>
+</div>
+
+<main>
+<p class="resumo" id="resumo">77 assuntos · toque em um card para abrir</p>
+<section id="detalhe" aria-live="polite"></section>
+<div id="lista">
+    <section class="grupo" data-grupo="Números">
+      <h2 class="assunto"><span class="simbolo" style="background:#2456c8">123</span>
+        Números <small>13 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/sistema-de-numeracao-decimal" data-assunto="Números"
+                 data-busca="sistema de numeracao decimal numeros"
+                 onclick="abrir('conteudos/numeros/sistema-de-numeracao-decimal')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/sistema-de-numeracao-decimal')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/sistema-de-numeracao-decimal',this)">☆</button></div>
+          <h3>Sistema de numeração decimal</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/operacoes-com-numeros-naturais" data-assunto="Números"
+                 data-busca="operacoes com numeros naturais numeros"
+                 onclick="abrir('conteudos/numeros/operacoes-com-numeros-naturais')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/operacoes-com-numeros-naturais')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/operacoes-com-numeros-naturais',this)">☆</button></div>
+          <h3>Operações com números naturais</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc" data-assunto="Números"
+                 data-busca="multiplos, divisores, numeros primos, mmc e mdc numeros"
+                 onclick="abrir('conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc',this)">☆</button></div>
+          <h3>Múltiplos, divisores, números primos, MMC e MDC</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-inteiros" data-assunto="Números"
+                 data-busca="numeros inteiros numeros"
+                 onclick="abrir('conteudos/numeros/numeros-inteiros')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-inteiros')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/numeros-inteiros',this)">☆</button></div>
+          <h3>Números inteiros</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-racionais" data-assunto="Números"
+                 data-busca="numeros racionais numeros"
+                 onclick="abrir('conteudos/numeros/numeros-racionais')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-racionais')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/numeros-racionais',this)">☆</button></div>
+          <h3>Números racionais</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/fracoes" data-assunto="Números"
+                 data-busca="fracoes numeros"
+                 onclick="abrir('conteudos/numeros/fracoes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/fracoes')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/fracoes',this)">☆</button></div>
+          <h3>Frações</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-decimais" data-assunto="Números"
+                 data-busca="numeros decimais numeros"
+                 onclick="abrir('conteudos/numeros/numeros-decimais')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-decimais')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/numeros-decimais',this)">☆</button></div>
+          <h3>Números decimais</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/dizimas-periodicas-e-fracao-geratriz" data-assunto="Números"
+                 data-busca="dizimas periodicas e fracao geratriz numeros"
+                 onclick="abrir('conteudos/numeros/dizimas-periodicas-e-fracao-geratriz')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/dizimas-periodicas-e-fracao-geratriz')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/dizimas-periodicas-e-fracao-geratriz',this)">☆</button></div>
+          <h3>Dízimas periódicas e fração geratriz</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-irracionais-e-numeros-reais" data-assunto="Números"
+                 data-busca="numeros irracionais e numeros reais numeros"
+                 onclick="abrir('conteudos/numeros/numeros-irracionais-e-numeros-reais')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-irracionais-e-numeros-reais')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/numeros-irracionais-e-numeros-reais',this)">☆</button></div>
+          <h3>Números irracionais e números reais</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/conjuntos-numericos-e-intervalos-reais" data-assunto="Números"
+                 data-busca="conjuntos numericos e intervalos reais numeros"
+                 onclick="abrir('conteudos/numeros/conjuntos-numericos-e-intervalos-reais')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/conjuntos-numericos-e-intervalos-reais')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/conjuntos-numericos-e-intervalos-reais',this)">☆</button></div>
+          <h3>Conjuntos numéricos e intervalos reais</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/potenciacao" data-assunto="Números"
+                 data-busca="potenciacao numeros"
+                 onclick="abrir('conteudos/numeros/potenciacao')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/potenciacao')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/potenciacao',this)">☆</button></div>
+          <h3>Potenciação</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/radiciacao" data-assunto="Números"
+                 data-busca="radiciacao numeros"
+                 onclick="abrir('conteudos/numeros/radiciacao')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/radiciacao')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/radiciacao',this)">☆</button></div>
+          <h3>Radiciação</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/notacao-cientifica" data-assunto="Números"
+                 data-busca="notacao cientifica numeros"
+                 onclick="abrir('conteudos/numeros/notacao-cientifica')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/notacao-cientifica')">
+          <div class="cartao-topo"><span class="chip">Números</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/numeros/notacao-cientifica',this)">☆</button></div>
+          <h3>Notação científica</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Álgebra">
+      <h2 class="assunto"><span class="simbolo" style="background:#7c3aed">x²</span>
+        Álgebra <small>17 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/expressoes-algebricas-e-valor-numerico" data-assunto="Álgebra"
+                 data-busca="expressoes algebricas e valor numerico algebra"
+                 onclick="abrir('conteudos/algebra/expressoes-algebricas-e-valor-numerico')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/expressoes-algebricas-e-valor-numerico')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/expressoes-algebricas-e-valor-numerico',this)">☆</button></div>
+          <h3>Expressões algébricas e valor numérico</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/produtos-notaveis" data-assunto="Álgebra"
+                 data-busca="produtos notaveis algebra"
+                 onclick="abrir('conteudos/algebra/produtos-notaveis')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/produtos-notaveis')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/produtos-notaveis',this)">☆</button></div>
+          <h3>Produtos notáveis</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/fatoracao" data-assunto="Álgebra"
+                 data-busca="fatoracao algebra"
+                 onclick="abrir('conteudos/algebra/fatoracao')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/fatoracao')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/fatoracao',this)">☆</button></div>
+          <h3>Fatoração</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/equacoes-do-1o-grau" data-assunto="Álgebra"
+                 data-busca="equacoes do 1o grau algebra"
+                 onclick="abrir('conteudos/algebra/equacoes-do-1o-grau')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/equacoes-do-1o-grau')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/equacoes-do-1o-grau',this)">☆</button></div>
+          <h3>Equações do 1º grau</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/inequacoes" data-assunto="Álgebra"
+                 data-busca="inequacoes algebra"
+                 onclick="abrir('conteudos/algebra/inequacoes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/inequacoes')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/inequacoes',this)">☆</button></div>
+          <h3>Inequações</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/sistemas-de-equacoes" data-assunto="Álgebra"
+                 data-busca="sistemas de equacoes algebra"
+                 onclick="abrir('conteudos/algebra/sistemas-de-equacoes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/sistemas-de-equacoes')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/sistemas-de-equacoes',this)">☆</button></div>
+          <h3>Sistemas de equações</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/equacoes-do-2o-grau" data-assunto="Álgebra"
+                 data-busca="equacoes do 2o grau algebra"
+                 onclick="abrir('conteudos/algebra/equacoes-do-2o-grau')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/equacoes-do-2o-grau')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/equacoes-do-2o-grau',this)">☆</button></div>
+          <h3>Equações do 2º grau</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/razao-proporcao-e-regra-de-tres" data-assunto="Álgebra"
+                 data-busca="razao, proporcao e regra de tres algebra"
+                 onclick="abrir('conteudos/algebra/razao-proporcao-e-regra-de-tres')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/razao-proporcao-e-regra-de-tres')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/razao-proporcao-e-regra-de-tres',this)">☆</button></div>
+          <h3>Razão, proporção e regra de três</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/sequencias-e-padroes" data-assunto="Álgebra"
+                 data-busca="sequencias e padroes algebra"
+                 onclick="abrir('conteudos/algebra/sequencias-e-padroes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/sequencias-e-padroes')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/sequencias-e-padroes',this)">☆</button></div>
+          <h3>Sequências e padrões</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/progressao-aritmetica-pa" data-assunto="Álgebra"
+                 data-busca="progressao aritmetica (pa) algebra"
+                 onclick="abrir('conteudos/algebra/progressao-aritmetica-pa')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/progressao-aritmetica-pa')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/progressao-aritmetica-pa',this)">☆</button></div>
+          <h3>Progressão aritmética (PA)</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/progressao-geometrica-pg" data-assunto="Álgebra"
+                 data-busca="progressao geometrica (pg) algebra"
+                 onclick="abrir('conteudos/algebra/progressao-geometrica-pg')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/progressao-geometrica-pg')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/progressao-geometrica-pg',this)">☆</button></div>
+          <h3>Progressão geométrica (PG)</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/matrizes" data-assunto="Álgebra"
+                 data-busca="matrizes algebra"
+                 onclick="abrir('conteudos/algebra/matrizes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/matrizes')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/matrizes',this)">☆</button></div>
+          <h3>Matrizes</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/determinantes" data-assunto="Álgebra"
+                 data-busca="determinantes algebra"
+                 onclick="abrir('conteudos/algebra/determinantes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/determinantes')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/determinantes',this)">☆</button></div>
+          <h3>Determinantes</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/sistemas-lineares" data-assunto="Álgebra"
+                 data-busca="sistemas lineares algebra"
+                 onclick="abrir('conteudos/algebra/sistemas-lineares')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/sistemas-lineares')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/sistemas-lineares',this)">☆</button></div>
+          <h3>Sistemas lineares</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/polinomios-e-equacoes-polinomiais" data-assunto="Álgebra"
+                 data-busca="polinomios e equacoes polinomiais algebra"
+                 onclick="abrir('conteudos/algebra/polinomios-e-equacoes-polinomiais')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/polinomios-e-equacoes-polinomiais')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/polinomios-e-equacoes-polinomiais',this)">☆</button></div>
+          <h3>Polinômios e equações polinomiais</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/numeros-complexos" data-assunto="Álgebra"
+                 data-busca="numeros complexos algebra"
+                 onclick="abrir('conteudos/algebra/numeros-complexos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/numeros-complexos')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/numeros-complexos',this)">☆</button></div>
+          <h3>Números complexos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/analise-combinatoria-e-binomio-de-newton" data-assunto="Álgebra"
+                 data-busca="analise combinatoria e binomio de newton algebra"
+                 onclick="abrir('conteudos/algebra/analise-combinatoria-e-binomio-de-newton')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/analise-combinatoria-e-binomio-de-newton')">
+          <div class="cartao-topo"><span class="chip">Álgebra</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/algebra/analise-combinatoria-e-binomio-de-newton',this)">☆</button></div>
+          <h3>Análise combinatória e binômio de Newton</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Funções">
+      <h2 class="assunto"><span class="simbolo" style="background:#db2777">ƒ(x)</span>
+        Funções <small>9 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem" data-assunto="Funções"
+                 data-busca="funcao: conceito, dominio, contradominio e imagem funcoes"
+                 onclick="abrir('conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem',this)">☆</button></div>
+          <h3>Função: conceito, domínio, contradomínio e imagem</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/graficos-de-funcoes" data-assunto="Funções"
+                 data-busca="graficos de funcoes funcoes"
+                 onclick="abrir('conteudos/funcoes/graficos-de-funcoes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/graficos-de-funcoes')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/graficos-de-funcoes',this)">☆</button></div>
+          <h3>Gráficos de funções</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-afim-e-funcao-linear" data-assunto="Funções"
+                 data-busca="funcao afim e funcao linear funcoes"
+                 onclick="abrir('conteudos/funcoes/funcao-afim-e-funcao-linear')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-afim-e-funcao-linear')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/funcao-afim-e-funcao-linear',this)">☆</button></div>
+          <h3>Função afim e função linear</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-quadratica" data-assunto="Funções"
+                 data-busca="funcao quadratica funcoes"
+                 onclick="abrir('conteudos/funcoes/funcao-quadratica')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-quadratica')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/funcao-quadratica',this)">☆</button></div>
+          <h3>Função quadrática</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-modular" data-assunto="Funções"
+                 data-busca="funcao modular funcoes"
+                 onclick="abrir('conteudos/funcoes/funcao-modular')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-modular')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/funcao-modular',this)">☆</button></div>
+          <h3>Função modular</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-exponencial" data-assunto="Funções"
+                 data-busca="funcao exponencial funcoes"
+                 onclick="abrir('conteudos/funcoes/funcao-exponencial')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-exponencial')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/funcao-exponencial',this)">☆</button></div>
+          <h3>Função exponencial</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/equacoes-e-inequacoes-exponenciais" data-assunto="Funções"
+                 data-busca="equacoes e inequacoes exponenciais funcoes"
+                 onclick="abrir('conteudos/funcoes/equacoes-e-inequacoes-exponenciais')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/equacoes-e-inequacoes-exponenciais')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/equacoes-e-inequacoes-exponenciais',this)">☆</button></div>
+          <h3>Equações e inequações exponenciais</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/logaritmos-e-funcao-logaritmica" data-assunto="Funções"
+                 data-busca="logaritmos e funcao logaritmica funcoes"
+                 onclick="abrir('conteudos/funcoes/logaritmos-e-funcao-logaritmica')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/logaritmos-e-funcao-logaritmica')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/logaritmos-e-funcao-logaritmica',this)">☆</button></div>
+          <h3>Logaritmos e função logarítmica</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao" data-assunto="Funções"
+                 data-busca="modelagem com funcoes e taxas de variacao funcoes"
+                 onclick="abrir('conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao')">
+          <div class="cartao-topo"><span class="chip">Funções</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao',this)">☆</button></div>
+          <h3>Modelagem com funções e taxas de variação</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Geometria">
+      <h2 class="assunto"><span class="simbolo" style="background:#0e7c5b">△</span>
+        Geometria <small>17 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/plano-cartesiano-e-pares-ordenados" data-assunto="Geometria"
+                 data-busca="plano cartesiano e pares ordenados geometria"
+                 onclick="abrir('conteudos/geometria/plano-cartesiano-e-pares-ordenados')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/plano-cartesiano-e-pares-ordenados')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/plano-cartesiano-e-pares-ordenados',this)">☆</button></div>
+          <h3>Plano cartesiano e pares ordenados</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/angulos" data-assunto="Geometria"
+                 data-busca="angulos geometria"
+                 onclick="abrir('conteudos/geometria/angulos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/angulos')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/angulos',this)">☆</button></div>
+          <h3>Ângulos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/poligonos" data-assunto="Geometria"
+                 data-busca="poligonos geometria"
+                 onclick="abrir('conteudos/geometria/poligonos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/poligonos')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/poligonos',this)">☆</button></div>
+          <h3>Polígonos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/triangulos" data-assunto="Geometria"
+                 data-busca="triangulos geometria"
+                 onclick="abrir('conteudos/geometria/triangulos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/triangulos')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/triangulos',this)">☆</button></div>
+          <h3>Triângulos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/quadrilateros" data-assunto="Geometria"
+                 data-busca="quadrilateros geometria"
+                 onclick="abrir('conteudos/geometria/quadrilateros')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/quadrilateros')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/quadrilateros',this)">☆</button></div>
+          <h3>Quadriláteros</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/circunferencia-e-circulo" data-assunto="Geometria"
+                 data-busca="circunferencia e circulo geometria"
+                 onclick="abrir('conteudos/geometria/circunferencia-e-circulo')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/circunferencia-e-circulo')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/circunferencia-e-circulo',this)">☆</button></div>
+          <h3>Circunferência e círculo</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales" data-assunto="Geometria"
+                 data-busca="semelhanca de triangulos e teorema de tales geometria"
+                 onclick="abrir('conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales',this)">☆</button></div>
+          <h3>Semelhança de triângulos e Teorema de Tales</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas" data-assunto="Geometria"
+                 data-busca="teorema de pitagoras e relacoes metricas geometria"
+                 onclick="abrir('conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas',this)">☆</button></div>
+          <h3>Teorema de Pitágoras e relações métricas</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/transformacoes-geometricas-e-simetria" data-assunto="Geometria"
+                 data-busca="transformacoes geometricas e simetria geometria"
+                 onclick="abrir('conteudos/geometria/transformacoes-geometricas-e-simetria')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/transformacoes-geometricas-e-simetria')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/transformacoes-geometricas-e-simetria',this)">☆</button></div>
+          <h3>Transformações geométricas e simetria</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz" data-assunto="Geometria"
+                 data-busca="construcoes geometricas: mediatriz e bissetriz geometria"
+                 onclick="abrir('conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz',this)">☆</button></div>
+          <h3>Construções geométricas: mediatriz e bissetriz</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/perimetros-e-areas-de-figuras-planas" data-assunto="Geometria"
+                 data-busca="perimetros e areas de figuras planas geometria"
+                 onclick="abrir('conteudos/geometria/perimetros-e-areas-de-figuras-planas')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/perimetros-e-areas-de-figuras-planas')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/perimetros-e-areas-de-figuras-planas',this)">☆</button></div>
+          <h3>Perímetros e áreas de figuras planas</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/prismas-e-piramides" data-assunto="Geometria"
+                 data-busca="prismas e piramides geometria"
+                 onclick="abrir('conteudos/geometria/prismas-e-piramides')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/prismas-e-piramides')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/prismas-e-piramides',this)">☆</button></div>
+          <h3>Prismas e pirâmides</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/cilindro-cone-e-esfera" data-assunto="Geometria"
+                 data-busca="cilindro, cone e esfera geometria"
+                 onclick="abrir('conteudos/geometria/cilindro-cone-e-esfera')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/cilindro-cone-e-esfera')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/cilindro-cone-e-esfera',this)">☆</button></div>
+          <h3>Cilindro, cone e esfera</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/volumes-de-solidos-geometricos" data-assunto="Geometria"
+                 data-busca="volumes de solidos geometricos geometria"
+                 onclick="abrir('conteudos/geometria/volumes-de-solidos-geometricos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/volumes-de-solidos-geometricos')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/volumes-de-solidos-geometricos',this)">☆</button></div>
+          <h3>Volumes de sólidos geométricos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/vistas-projecoes-e-plantas-baixas" data-assunto="Geometria"
+                 data-busca="vistas, projecoes e plantas baixas geometria"
+                 onclick="abrir('conteudos/geometria/vistas-projecoes-e-plantas-baixas')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/vistas-projecoes-e-plantas-baixas')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/vistas-projecoes-e-plantas-baixas',this)">☆</button></div>
+          <h3>Vistas, projeções e plantas baixas</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/geometria-analitica-ponto-e-reta" data-assunto="Geometria"
+                 data-busca="geometria analitica: ponto e reta geometria"
+                 onclick="abrir('conteudos/geometria/geometria-analitica-ponto-e-reta')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/geometria-analitica-ponto-e-reta')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/geometria-analitica-ponto-e-reta',this)">☆</button></div>
+          <h3>Geometria analítica: ponto e reta</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/geometria-analitica-circunferencia-e-conicas" data-assunto="Geometria"
+                 data-busca="geometria analitica: circunferencia e conicas geometria"
+                 onclick="abrir('conteudos/geometria/geometria-analitica-circunferencia-e-conicas')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/geometria-analitica-circunferencia-e-conicas')">
+          <div class="cartao-topo"><span class="chip">Geometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/geometria/geometria-analitica-circunferencia-e-conicas',this)">☆</button></div>
+          <h3>Geometria analítica: circunferência e cônicas</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Trigonometria">
+      <h2 class="assunto"><span class="simbolo" style="background:#d97706">sen</span>
+        Trigonometria <small>4 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo" data-assunto="Trigonometria"
+                 data-busca="razoes trigonometricas no triangulo retangulo trigonometria"
+                 onclick="abrir('conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo')">
+          <div class="cartao-topo"><span class="chip">Trigonometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo',this)">☆</button></div>
+          <h3>Razões trigonométricas no triângulo retângulo</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos" data-assunto="Trigonometria"
+                 data-busca="lei dos senos e lei dos cossenos trigonometria"
+                 onclick="abrir('conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos')">
+          <div class="cartao-topo"><span class="chip">Trigonometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos',this)">☆</button></div>
+          <h3>Lei dos senos e lei dos cossenos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/ciclo-trigonometrico" data-assunto="Trigonometria"
+                 data-busca="ciclo trigonometrico trigonometria"
+                 onclick="abrir('conteudos/trigonometria/ciclo-trigonometrico')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/ciclo-trigonometrico')">
+          <div class="cartao-topo"><span class="chip">Trigonometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/trigonometria/ciclo-trigonometrico',this)">☆</button></div>
+          <h3>Ciclo trigonométrico</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/funcoes-trigonometricas" data-assunto="Trigonometria"
+                 data-busca="funcoes trigonometricas trigonometria"
+                 onclick="abrir('conteudos/trigonometria/funcoes-trigonometricas')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/funcoes-trigonometricas')">
+          <div class="cartao-topo"><span class="chip">Trigonometria</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/trigonometria/funcoes-trigonometricas',this)">☆</button></div>
+          <h3>Funções trigonométricas</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Grandezas e Medidas">
+      <h2 class="assunto"><span class="simbolo" style="background:#0891b2">m²</span>
+        Grandezas e Medidas <small>3 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#0891b2" data-caminho="conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura" data-assunto="Grandezas e Medidas"
+                 data-busca="comprimento, massa, capacidade, tempo e temperatura grandezas e medidas"
+                 onclick="abrir('conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura')">
+          <div class="cartao-topo"><span class="chip">Grandezas e Medidas</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura',this)">☆</button></div>
+          <h3>Comprimento, massa, capacidade, tempo e temperatura</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0891b2" data-caminho="conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida" data-assunto="Grandezas e Medidas"
+                 data-busca="conversoes de unidades de medida grandezas e medidas"
+                 onclick="abrir('conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida')">
+          <div class="cartao-topo"><span class="chip">Grandezas e Medidas</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida',this)">☆</button></div>
+          <h3>Conversões de unidades de medida</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#0891b2" data-caminho="conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade" data-assunto="Grandezas e Medidas"
+                 data-busca="escalas, velocidade e densidade grandezas e medidas"
+                 onclick="abrir('conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade')">
+          <div class="cartao-topo"><span class="chip">Grandezas e Medidas</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade',this)">☆</button></div>
+          <h3>Escalas, velocidade e densidade</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Probabilidade e Estatística">
+      <h2 class="assunto"><span class="simbolo" style="background:#4f46e5">%</span>
+        Probabilidade e Estatística <small>8 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados" data-assunto="Probabilidade e Estatística"
+                 data-busca="coleta e organizacao de dados probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados',this)">☆</button></div>
+          <h3>Coleta e organização de dados</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/tabelas-e-graficos" data-assunto="Probabilidade e Estatística"
+                 data-busca="tabelas e graficos probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/tabelas-e-graficos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/tabelas-e-graficos')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/tabelas-e-graficos',this)">☆</button></div>
+          <h3>Tabelas e gráficos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/media-mediana-e-moda" data-assunto="Probabilidade e Estatística"
+                 data-busca="media, mediana e moda probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/media-mediana-e-moda')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/media-mediana-e-moda')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/media-mediana-e-moda',this)">☆</button></div>
+          <h3>Média, mediana e moda</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao" data-assunto="Probabilidade e Estatística"
+                 data-busca="variancia e desvio padrao probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao',this)">☆</button></div>
+          <h3>Variância e desvio padrão</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria" data-assunto="Probabilidade e Estatística"
+                 data-busca="pesquisa amostral e censitaria probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria',this)">☆</button></div>
+          <h3>Pesquisa amostral e censitária</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/probabilidade-simples" data-assunto="Probabilidade e Estatística"
+                 data-busca="probabilidade simples probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/probabilidade-simples')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/probabilidade-simples')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/probabilidade-simples',this)">☆</button></div>
+          <h3>Probabilidade simples</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes" data-assunto="Probabilidade e Estatística"
+                 data-busca="probabilidade condicional e eventos independentes probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes',this)">☆</button></div>
+          <h3>Probabilidade condicional e eventos independentes</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos" data-assunto="Probabilidade e Estatística"
+                 data-busca="analise critica de dados e graficos probabilidade e estatistica"
+                 onclick="abrir('conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos')">
+          <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos',this)">☆</button></div>
+          <h3>Análise crítica de dados e gráficos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Matemática Financeira">
+      <h2 class="assunto"><span class="simbolo" style="background:#15803d">R$</span>
+        Matemática Financeira <small>3 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#15803d" data-caminho="conteudos/matematica-financeira/porcentagem" data-assunto="Matemática Financeira"
+                 data-busca="porcentagem matematica financeira"
+                 onclick="abrir('conteudos/matematica-financeira/porcentagem')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/matematica-financeira/porcentagem')">
+          <div class="cartao-topo"><span class="chip">Matemática Financeira</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/matematica-financeira/porcentagem',this)">☆</button></div>
+          <h3>Porcentagem</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#15803d" data-caminho="conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas" data-assunto="Matemática Financeira"
+                 data-busca="acrescimos, descontos e porcentagens sucessivas matematica financeira"
+                 onclick="abrir('conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas')">
+          <div class="cartao-topo"><span class="chip">Matemática Financeira</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas',this)">☆</button></div>
+          <h3>Acréscimos, descontos e porcentagens sucessivas</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#15803d" data-caminho="conteudos/matematica-financeira/juros-simples-e-juros-compostos" data-assunto="Matemática Financeira"
+                 data-busca="juros simples e juros compostos matematica financeira"
+                 onclick="abrir('conteudos/matematica-financeira/juros-simples-e-juros-compostos')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/matematica-financeira/juros-simples-e-juros-compostos')">
+          <div class="cartao-topo"><span class="chip">Matemática Financeira</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/matematica-financeira/juros-simples-e-juros-compostos',this)">☆</button></div>
+          <h3>Juros simples e juros compostos</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+    <section class="grupo" data-grupo="Revisão e Avaliações">
+      <h2 class="assunto"><span class="simbolo" style="background:#b91c1c">✓</span>
+        Revisão e Avaliações <small>3 temas</small></h2>
+      <div class="grade">
+        <article class="cartao" style="--cor:#b91c1c" data-caminho="conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares" data-assunto="Revisão e Avaliações"
+                 data-busca="revisao para enem e vestibulares revisao e avaliacoes"
+                 onclick="abrir('conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares')">
+          <div class="cartao-topo"><span class="chip">Revisão e Avaliações</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares',this)">☆</button></div>
+          <h3>Revisão para ENEM e vestibulares</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#b91c1c" data-caminho="conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas" data-assunto="Revisão e Avaliações"
+                 data-busca="simulados e resolucao de problemas revisao e avaliacoes"
+                 onclick="abrir('conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas')">
+          <div class="cartao-topo"><span class="chip">Revisão e Avaliações</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas',this)">☆</button></div>
+          <h3>Simulados e resolução de problemas</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+        <article class="cartao" style="--cor:#b91c1c" data-caminho="conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens" data-assunto="Revisão e Avaliações"
+                 data-busca="recomposicao das aprendizagens revisao e avaliacoes"
+                 onclick="abrir('conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens')" tabindex="0" role="button"
+                 onkeydown="if(event.key==='Enter')abrir('conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens')">
+          <div class="cartao-topo"><span class="chip">Revisão e Avaliações</span>
+            <button class="estrela" title="Favoritar" aria-label="Favoritar"
+              onclick="event.stopPropagation();favoritar('conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens',this)">☆</button></div>
+          <h3>Recomposição das aprendizagens</h3>
+          <p>Listas, aulas e avaliações deste assunto.</p>
+          <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
+        </article>
+      </div>
+    </section>
+</div>
+<p class="vazio" id="sem-resultado" style="display:none">Nenhum assunto encontrado. Tente outra palavra na busca.</p>
+
+<div class="passos">
+  <div class="passo"><b class="numero-passo">1</b><br><strong>Encontre o assunto</strong><br>Use a busca ou os botões de área e toque no card.</div>
+  <div class="passo"><b class="numero-passo">2</b><br><strong>Envie o arquivo</strong><br>Toque em <strong>Enviar arquivo para esta aula</strong>, arraste o PDF ou Word e confirme em <em>Commit changes</em>.</div>
+  <div class="passo"><b class="numero-passo">3</b><br><strong>Acesse quando quiser</strong><br>O arquivo passa a aparecer no card daquele assunto. Nomeie pelo tipo: <code>lista-...</code>, <code>aula-...</code>, <code>prova-...</code>, <code>gabarito-...</code></div>
+</div>
+</main>
+<footer>Matemática do Prof. Claudio · Conteúdos organizados por assunto</footer>
+
+<script>
+const OWNER="claudiosfcati", REPO="matematica-prof-claudio", BRANCH="main";
+const DADOS=[{"assunto": "Números", "titulo": "Sistema de numeração decimal", "caminho": "conteudos/numeros/sistema-de-numeracao-decimal"}, {"assunto": "Números", "titulo": "Operações com números naturais", "caminho": "conteudos/numeros/operacoes-com-numeros-naturais"}, {"assunto": "Números", "titulo": "Múltiplos, divisores, números primos, MMC e MDC", "caminho": "conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc"}, {"assunto": "Números", "titulo": "Números inteiros", "caminho": "conteudos/numeros/numeros-inteiros"}, {"assunto": "Números", "titulo": "Números racionais", "caminho": "conteudos/numeros/numeros-racionais"}, {"assunto": "Números", "titulo": "Frações", "caminho": "conteudos/numeros/fracoes"}, {"assunto": "Números", "titulo": "Números decimais", "caminho": "conteudos/numeros/numeros-decimais"}, {"assunto": "Números", "titulo": "Dízimas periódicas e fração geratriz", "caminho": "conteudos/numeros/dizimas-periodicas-e-fracao-geratriz"}, {"assunto": "Números", "titulo": "Números irracionais e números reais", "caminho": "conteudos/numeros/numeros-irracionais-e-numeros-reais"}, {"assunto": "Números", "titulo": "Conjuntos numéricos e intervalos reais", "caminho": "conteudos/numeros/conjuntos-numericos-e-intervalos-reais"}, {"assunto": "Números", "titulo": "Potenciação", "caminho": "conteudos/numeros/potenciacao"}, {"assunto": "Números", "titulo": "Radiciação", "caminho": "conteudos/numeros/radiciacao"}, {"assunto": "Números", "titulo": "Notação científica", "caminho": "conteudos/numeros/notacao-cientifica"}, {"assunto": "Álgebra", "titulo": "Expressões algébricas e valor numérico", "caminho": "conteudos/algebra/expressoes-algebricas-e-valor-numerico"}, {"assunto": "Álgebra", "titulo": "Produtos notáveis", "caminho": "conteudos/algebra/produtos-notaveis"}, {"assunto": "Álgebra", "titulo": "Fatoração", "caminho": "conteudos/algebra/fatoracao"}, {"assunto": "Álgebra", "titulo": "Equações do 1º grau", "caminho": "conteudos/algebra/equacoes-do-1o-grau"}, {"assunto": "Álgebra", "titulo": "Inequações", "caminho": "conteudos/algebra/inequacoes"}, {"assunto": "Álgebra", "titulo": "Sistemas de equações", "caminho": "conteudos/algebra/sistemas-de-equacoes"}, {"assunto": "Álgebra", "titulo": "Equações do 2º grau", "caminho": "conteudos/algebra/equacoes-do-2o-grau"}, {"assunto": "Álgebra", "titulo": "Razão, proporção e regra de três", "caminho": "conteudos/algebra/razao-proporcao-e-regra-de-tres"}, {"assunto": "Álgebra", "titulo": "Sequências e padrões", "caminho": "conteudos/algebra/sequencias-e-padroes"}, {"assunto": "Álgebra", "titulo": "Progressão aritmética (PA)", "caminho": "conteudos/algebra/progressao-aritmetica-pa"}, {"assunto": "Álgebra", "titulo": "Progressão geométrica (PG)", "caminho": "conteudos/algebra/progressao-geometrica-pg"}, {"assunto": "Álgebra", "titulo": "Matrizes", "caminho": "conteudos/algebra/matrizes"}, {"assunto": "Álgebra", "titulo": "Determinantes", "caminho": "conteudos/algebra/determinantes"}, {"assunto": "Álgebra", "titulo": "Sistemas lineares", "caminho": "conteudos/algebra/sistemas-lineares"}, {"assunto": "Álgebra", "titulo": "Polinômios e equações polinomiais", "caminho": "conteudos/algebra/polinomios-e-equacoes-polinomiais"}, {"assunto": "Álgebra", "titulo": "Números complexos", "caminho": "conteudos/algebra/numeros-complexos"}, {"assunto": "Álgebra", "titulo": "Análise combinatória e binômio de Newton", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton"}, {"assunto": "Funções", "titulo": "Função: conceito, domínio, contradomínio e imagem", "caminho": "conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem"}, {"assunto": "Funções", "titulo": "Gráficos de funções", "caminho": "conteudos/funcoes/graficos-de-funcoes"}, {"assunto": "Funções", "titulo": "Função afim e função linear", "caminho": "conteudos/funcoes/funcao-afim-e-funcao-linear"}, {"assunto": "Funções", "titulo": "Função quadrática", "caminho": "conteudos/funcoes/funcao-quadratica"}, {"assunto": "Funções", "titulo": "Função modular", "caminho": "conteudos/funcoes/funcao-modular"}, {"assunto": "Funções", "titulo": "Função exponencial", "caminho": "conteudos/funcoes/funcao-exponencial"}, {"assunto": "Funções", "titulo": "Equações e inequações exponenciais", "caminho": "conteudos/funcoes/equacoes-e-inequacoes-exponenciais"}, {"assunto": "Funções", "titulo": "Logaritmos e função logarítmica", "caminho": "conteudos/funcoes/logaritmos-e-funcao-logaritmica"}, {"assunto": "Funções", "titulo": "Modelagem com funções e taxas de variação", "caminho": "conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao"}, {"assunto": "Geometria", "titulo": "Plano cartesiano e pares ordenados", "caminho": "conteudos/geometria/plano-cartesiano-e-pares-ordenados"}, {"assunto": "Geometria", "titulo": "Ângulos", "caminho": "conteudos/geometria/angulos"}, {"assunto": "Geometria", "titulo": "Polígonos", "caminho": "conteudos/geometria/poligonos"}, {"assunto": "Geometria", "titulo": "Triângulos", "caminho": "conteudos/geometria/triangulos"}, {"assunto": "Geometria", "titulo": "Quadriláteros", "caminho": "conteudos/geometria/quadrilateros"}, {"assunto": "Geometria", "titulo": "Circunferência e círculo", "caminho": "conteudos/geometria/circunferencia-e-circulo"}, {"assunto": "Geometria", "titulo": "Semelhança de triângulos e Teorema de Tales", "caminho": "conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales"}, {"assunto": "Geometria", "titulo": "Teorema de Pitágoras e relações métricas", "caminho": "conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas"}, {"assunto": "Geometria", "titulo": "Transformações geométricas e simetria", "caminho": "conteudos/geometria/transformacoes-geometricas-e-simetria"}, {"assunto": "Geometria", "titulo": "Construções geométricas: mediatriz e bissetriz", "caminho": "conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz"}, {"assunto": "Geometria", "titulo": "Perímetros e áreas de figuras planas", "caminho": "conteudos/geometria/perimetros-e-areas-de-figuras-planas"}, {"assunto": "Geometria", "titulo": "Prismas e pirâmides", "caminho": "conteudos/geometria/prismas-e-piramides"}, {"assunto": "Geometria", "titulo": "Cilindro, cone e esfera", "caminho": "conteudos/geometria/cilindro-cone-e-esfera"}, {"assunto": "Geometria", "titulo": "Volumes de sólidos geométricos", "caminho": "conteudos/geometria/volumes-de-solidos-geometricos"}, {"assunto": "Geometria", "titulo": "Vistas, projeções e plantas baixas", "caminho": "conteudos/geometria/vistas-projecoes-e-plantas-baixas"}, {"assunto": "Geometria", "titulo": "Geometria analítica: ponto e reta", "caminho": "conteudos/geometria/geometria-analitica-ponto-e-reta"}, {"assunto": "Geometria", "titulo": "Geometria analítica: circunferência e cônicas", "caminho": "conteudos/geometria/geometria-analitica-circunferencia-e-conicas"}, {"assunto": "Trigonometria", "titulo": "Razões trigonométricas no triângulo retângulo", "caminho": "conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo"}, {"assunto": "Trigonometria", "titulo": "Lei dos senos e lei dos cossenos", "caminho": "conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos"}, {"assunto": "Trigonometria", "titulo": "Ciclo trigonométrico", "caminho": "conteudos/trigonometria/ciclo-trigonometrico"}, {"assunto": "Trigonometria", "titulo": "Funções trigonométricas", "caminho": "conteudos/trigonometria/funcoes-trigonometricas"}, {"assunto": "Grandezas e Medidas", "titulo": "Comprimento, massa, capacidade, tempo e temperatura", "caminho": "conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura"}, {"assunto": "Grandezas e Medidas", "titulo": "Conversões de unidades de medida", "caminho": "conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida"}, {"assunto": "Grandezas e Medidas", "titulo": "Escalas, velocidade e densidade", "caminho": "conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade"}, {"assunto": "Probabilidade e Estatística", "titulo": "Coleta e organização de dados", "caminho": "conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados"}, {"assunto": "Probabilidade e Estatística", "titulo": "Tabelas e gráficos", "caminho": "conteudos/probabilidade-e-estatistica/tabelas-e-graficos"}, {"assunto": "Probabilidade e Estatística", "titulo": "Média, mediana e moda", "caminho": "conteudos/probabilidade-e-estatistica/media-mediana-e-moda"}, {"assunto": "Probabilidade e Estatística", "titulo": "Variância e desvio padrão", "caminho": "conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao"}, {"assunto": "Probabilidade e Estatística", "titulo": "Pesquisa amostral e censitária", "caminho": "conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria"}, {"assunto": "Probabilidade e Estatística", "titulo": "Probabilidade simples", "caminho": "conteudos/probabilidade-e-estatistica/probabilidade-simples"}, {"assunto": "Probabilidade e Estatística", "titulo": "Probabilidade condicional e eventos independentes", "caminho": "conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes"}, {"assunto": "Probabilidade e Estatística", "titulo": "Análise crítica de dados e gráficos", "caminho": "conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos"}, {"assunto": "Matemática Financeira", "titulo": "Porcentagem", "caminho": "conteudos/matematica-financeira/porcentagem"}, {"assunto": "Matemática Financeira", "titulo": "Acréscimos, descontos e porcentagens sucessivas", "caminho": "conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas"}, {"assunto": "Matemática Financeira", "titulo": "Juros simples e juros compostos", "caminho": "conteudos/matematica-financeira/juros-simples-e-juros-compostos"}, {"assunto": "Revisão e Avaliações", "titulo": "Revisão para ENEM e vestibulares", "caminho": "conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares"}, {"assunto": "Revisão e Avaliações", "titulo": "Simulados e resolução de problemas", "caminho": "conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas"}, {"assunto": "Revisão e Avaliações", "titulo": "Recomposição das aprendizagens", "caminho": "conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens"}];
+let assuntoAtual="Todos", termo="";
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+let favoritos=new Set();
+try{ favoritos=new Set(JSON.parse(localStorage.getItem("fav-matematica")||"[]")); }catch(e){}
+function salvarFavoritos(){ try{ localStorage.setItem("fav-matematica",JSON.stringify([...favoritos])); }catch(e){} }
+function marcarEstrelas(){
+  document.querySelectorAll(".cartao").forEach(c=>{
+    const b=c.querySelector(".estrela"), fav=favoritos.has(c.dataset.caminho);
+    b.textContent=fav?"★":"☆"; b.classList.toggle("fav",fav);
+  });
+}
+function trocarAssunto(a,botao){
+  assuntoAtual=a;
+  document.querySelectorAll(".aba").forEach(b=>b.classList.toggle("ativa",b===botao));
+  aplicarFiltro();
+}
+document.getElementById("busca").addEventListener("input",e=>{termo=norm(e.target.value.trim());aplicarFiltro();});
+function aplicarFiltro(){
+  let visiveis=0;
+  document.querySelectorAll(".cartao").forEach(c=>{
+    const okAssunto = assuntoAtual==="Todos" ? true
+      : assuntoAtual==="★ Favoritos" ? favoritos.has(c.dataset.caminho)
+      : c.dataset.assunto===assuntoAtual;
+    const okBusca = !termo || c.dataset.busca.includes(termo);
+    const mostrar = okBusca && (termo ? true : okAssunto);
+    c.style.display = mostrar ? "" : "none";
+    if(mostrar) visiveis++;
+  });
+  document.querySelectorAll(".grupo").forEach(g=>{
+    const algum=[...g.querySelectorAll(".cartao")].some(c=>c.style.display!=="none");
+    g.style.display = algum ? "" : "none";
+  });
+  document.getElementById("resumo").textContent =
+    visiveis+" assunto(s)"+(termo?" encontrado(s) na busca":"")+" · "+DADOS.length+" no total";
+  document.getElementById("sem-resultado").style.display = visiveis ? "none" : "block";
+}
+function favoritar(caminho,botao){
+  favoritos.has(caminho)?favoritos.delete(caminho):favoritos.add(caminho);
+  salvarFavoritos(); marcarEstrelas();
+  if(assuntoAtual==="★ Favoritos") aplicarFiltro();
+}
+function tipoArquivo(nome){
+  const n=norm(nome);
+  if(n.startsWith("lista"))return"Lista de exercícios";
+  if(n.startsWith("aula"))return"Aula";
+  if(n.startsWith("prova")||n.startsWith("avaliacao"))return"Avaliação";
+  if(n.startsWith("gabarito"))return"Gabarito";
+  if(n.startsWith("trabalho"))return"Trabalho";
+  if(n.startsWith("resumo"))return"Resumo";
+  return"Material";
+}
+async function abrir(caminho){
+  const d=DADOS.find(x=>x.caminho===caminho);
+  const caixa=document.getElementById("detalhe");
+  const enviar="https://github.com/"+OWNER+"/"+REPO+"/upload/"+BRANCH+"/"+caminho;
+  const pasta="https://github.com/"+OWNER+"/"+REPO+"/tree/"+BRANCH+"/"+caminho;
+  caixa.style.display="block";
+  caixa.innerHTML='<div class="trilha">'+d.assunto+'</div><h2>'+d.titulo+'</h2>'+
+    '<div class="botoes">'+
+    '<a class="botao principal" href="'+enviar+'" target="_blank" rel="noopener">⬆ Enviar arquivo para esta aula</a>'+
+    '<a class="botao" href="'+pasta+'" target="_blank" rel="noopener">Abrir pasta no GitHub</a>'+
+    '<button class="botao" onclick="document.getElementById(\'detalhe\').style.display=\'none\'">Fechar</button></div>'+
+    '<h3>Arquivos deste assunto</h3><div id="arquivos"><p class="vazio">Carregando arquivos…</p></div>';
+  caixa.scrollIntoView({behavior:"smooth",block:"start"});
+  const alvo=document.getElementById("arquivos");
+  try{
+    const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+caminho+"?ref="+BRANCH);
+    if(!r.ok)throw new Error(r.status);
+    const arquivos=(await r.json()).filter(a=>a.type==="file"&&a.name!==".gitkeep");
+    alvo.innerHTML=arquivos.length?arquivos.map(a=>
+      '<div class="arquivo"><a href="'+a.download_url+'" target="_blank" rel="noopener">📄 '+a.name+'</a><span class="tipo">'+tipoArquivo(a.name)+'</span></div>').join("")
+      :'<p class="vazio">Ainda não há arquivos neste assunto. Use o botão verde acima para enviar o primeiro — por exemplo, a lista de exercícios.</p>';
+  }catch(e){
+    alvo.innerHTML='<p class="vazio">Não consegui listar os arquivos agora (o repositório pode ainda não estar publicado). Depois de publicado, os arquivos enviados aparecem aqui automaticamente.</p>';
+  }
+}
+marcarEstrelas();
+</script>
+</body>
+</html>
