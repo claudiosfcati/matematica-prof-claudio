@@ -51,6 +51,17 @@ h2.assunto small{color:var(--suave);font-size:14px;font-weight:600}
 .botoes{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
 .botao{display:inline-block;padding:12px 18px;border-radius:12px;font-weight:800;text-decoration:none;border:2px solid var(--azul);color:var(--azul);background:#fff;font:inherit;cursor:pointer}
 .botao.principal{background:var(--verde);border-color:var(--verde);color:#fff}
+.subassuntos{display:flex;flex-direction:column;gap:8px;margin:18px 0 6px}
+.sub{display:flex;align-items:center;gap:14px;text-align:left;width:100%;border:2px solid var(--linha);background:#fff;border-radius:14px;padding:12px 16px;cursor:pointer;font:inherit;color:var(--texto)}
+.sub:hover{border-color:var(--azul)}
+.sub.ativo{border-color:var(--azul);background:#eef4ff;box-shadow:0 4px 14px rgba(36,86,200,.14)}
+.sub .ordem{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:50%;background:var(--fundo);color:var(--azul2);font-weight:800;font-size:14px}
+.sub.ativo .ordem{background:var(--azul);color:#fff}
+.sub .nome{flex:1;font-weight:800;font-size:16px}
+.sub .qtd{color:var(--suave);font-size:13px;font-weight:700;white-space:nowrap}
+.filtros-tipo{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0 4px}
+.ftipo{border:2px solid var(--linha);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;cursor:pointer;font-weight:700;color:var(--texto);font:inherit}
+.ftipo.ativo{background:var(--verde);border-color:var(--verde);color:#fff}
 .arquivo{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--linha);border-radius:12px;padding:12px 14px;margin:8px 0}
 .arquivo a{font-weight:700;color:var(--azul2);text-decoration:none;word-break:break-word}
 .tipo{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--verde);white-space:nowrap}
@@ -89,7 +100,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Números <small>13 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/sistema-de-numeracao-decimal" data-assunto="Números"
-                 data-busca="sistema de numeracao decimal numeros"
+                 data-busca="sistema de numeracao decimal numeros "
                  onclick="abrir('conteudos/numeros/sistema-de-numeracao-decimal')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/sistema-de-numeracao-decimal')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -100,7 +111,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/operacoes-com-numeros-naturais" data-assunto="Números"
-                 data-busca="operacoes com numeros naturais numeros"
+                 data-busca="operacoes com numeros naturais numeros "
                  onclick="abrir('conteudos/numeros/operacoes-com-numeros-naturais')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/operacoes-com-numeros-naturais')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -111,7 +122,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc" data-assunto="Números"
-                 data-busca="multiplos, divisores, numeros primos, mmc e mdc numeros"
+                 data-busca="multiplos, divisores, numeros primos, mmc e mdc numeros "
                  onclick="abrir('conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -122,7 +133,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-inteiros" data-assunto="Números"
-                 data-busca="numeros inteiros numeros"
+                 data-busca="numeros inteiros numeros "
                  onclick="abrir('conteudos/numeros/numeros-inteiros')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-inteiros')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -133,7 +144,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-racionais" data-assunto="Números"
-                 data-busca="numeros racionais numeros"
+                 data-busca="numeros racionais numeros "
                  onclick="abrir('conteudos/numeros/numeros-racionais')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-racionais')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -144,7 +155,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/fracoes" data-assunto="Números"
-                 data-busca="fracoes numeros"
+                 data-busca="fracoes numeros "
                  onclick="abrir('conteudos/numeros/fracoes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/fracoes')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -155,7 +166,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-decimais" data-assunto="Números"
-                 data-busca="numeros decimais numeros"
+                 data-busca="numeros decimais numeros "
                  onclick="abrir('conteudos/numeros/numeros-decimais')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-decimais')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -166,7 +177,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/dizimas-periodicas-e-fracao-geratriz" data-assunto="Números"
-                 data-busca="dizimas periodicas e fracao geratriz numeros"
+                 data-busca="dizimas periodicas e fracao geratriz numeros "
                  onclick="abrir('conteudos/numeros/dizimas-periodicas-e-fracao-geratriz')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/dizimas-periodicas-e-fracao-geratriz')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -177,7 +188,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/numeros-irracionais-e-numeros-reais" data-assunto="Números"
-                 data-busca="numeros irracionais e numeros reais numeros"
+                 data-busca="numeros irracionais e numeros reais numeros "
                  onclick="abrir('conteudos/numeros/numeros-irracionais-e-numeros-reais')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/numeros-irracionais-e-numeros-reais')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -188,7 +199,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/conjuntos-numericos-e-intervalos-reais" data-assunto="Números"
-                 data-busca="conjuntos numericos e intervalos reais numeros"
+                 data-busca="conjuntos numericos e intervalos reais numeros "
                  onclick="abrir('conteudos/numeros/conjuntos-numericos-e-intervalos-reais')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/conjuntos-numericos-e-intervalos-reais')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -199,7 +210,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/potenciacao" data-assunto="Números"
-                 data-busca="potenciacao numeros"
+                 data-busca="potenciacao numeros "
                  onclick="abrir('conteudos/numeros/potenciacao')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/potenciacao')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -210,7 +221,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/radiciacao" data-assunto="Números"
-                 data-busca="radiciacao numeros"
+                 data-busca="radiciacao numeros "
                  onclick="abrir('conteudos/numeros/radiciacao')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/radiciacao')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -221,7 +232,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#2456c8" data-caminho="conteudos/numeros/notacao-cientifica" data-assunto="Números"
-                 data-busca="notacao cientifica numeros"
+                 data-busca="notacao cientifica numeros "
                  onclick="abrir('conteudos/numeros/notacao-cientifica')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/numeros/notacao-cientifica')">
           <div class="cartao-topo"><span class="chip">Números</span>
@@ -238,7 +249,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Álgebra <small>17 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/expressoes-algebricas-e-valor-numerico" data-assunto="Álgebra"
-                 data-busca="expressoes algebricas e valor numerico algebra"
+                 data-busca="expressoes algebricas e valor numerico algebra "
                  onclick="abrir('conteudos/algebra/expressoes-algebricas-e-valor-numerico')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/expressoes-algebricas-e-valor-numerico')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -249,7 +260,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/produtos-notaveis" data-assunto="Álgebra"
-                 data-busca="produtos notaveis algebra"
+                 data-busca="produtos notaveis algebra "
                  onclick="abrir('conteudos/algebra/produtos-notaveis')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/produtos-notaveis')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -260,7 +271,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/fatoracao" data-assunto="Álgebra"
-                 data-busca="fatoracao algebra"
+                 data-busca="fatoracao algebra "
                  onclick="abrir('conteudos/algebra/fatoracao')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/fatoracao')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -271,7 +282,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/equacoes-do-1o-grau" data-assunto="Álgebra"
-                 data-busca="equacoes do 1o grau algebra"
+                 data-busca="equacoes do 1o grau algebra "
                  onclick="abrir('conteudos/algebra/equacoes-do-1o-grau')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/equacoes-do-1o-grau')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -282,7 +293,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/inequacoes" data-assunto="Álgebra"
-                 data-busca="inequacoes algebra"
+                 data-busca="inequacoes algebra "
                  onclick="abrir('conteudos/algebra/inequacoes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/inequacoes')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -293,7 +304,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/sistemas-de-equacoes" data-assunto="Álgebra"
-                 data-busca="sistemas de equacoes algebra"
+                 data-busca="sistemas de equacoes algebra "
                  onclick="abrir('conteudos/algebra/sistemas-de-equacoes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/sistemas-de-equacoes')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -304,7 +315,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/equacoes-do-2o-grau" data-assunto="Álgebra"
-                 data-busca="equacoes do 2o grau algebra"
+                 data-busca="equacoes do 2o grau algebra "
                  onclick="abrir('conteudos/algebra/equacoes-do-2o-grau')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/equacoes-do-2o-grau')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -315,7 +326,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/razao-proporcao-e-regra-de-tres" data-assunto="Álgebra"
-                 data-busca="razao, proporcao e regra de tres algebra"
+                 data-busca="razao, proporcao e regra de tres algebra "
                  onclick="abrir('conteudos/algebra/razao-proporcao-e-regra-de-tres')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/razao-proporcao-e-regra-de-tres')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -326,7 +337,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/sequencias-e-padroes" data-assunto="Álgebra"
-                 data-busca="sequencias e padroes algebra"
+                 data-busca="sequencias e padroes algebra "
                  onclick="abrir('conteudos/algebra/sequencias-e-padroes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/sequencias-e-padroes')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -337,7 +348,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/progressao-aritmetica-pa" data-assunto="Álgebra"
-                 data-busca="progressao aritmetica (pa) algebra"
+                 data-busca="progressao aritmetica (pa) algebra "
                  onclick="abrir('conteudos/algebra/progressao-aritmetica-pa')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/progressao-aritmetica-pa')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -348,7 +359,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/progressao-geometrica-pg" data-assunto="Álgebra"
-                 data-busca="progressao geometrica (pg) algebra"
+                 data-busca="progressao geometrica (pg) algebra "
                  onclick="abrir('conteudos/algebra/progressao-geometrica-pg')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/progressao-geometrica-pg')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -359,7 +370,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/matrizes" data-assunto="Álgebra"
-                 data-busca="matrizes algebra"
+                 data-busca="matrizes algebra "
                  onclick="abrir('conteudos/algebra/matrizes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/matrizes')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -370,7 +381,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/determinantes" data-assunto="Álgebra"
-                 data-busca="determinantes algebra"
+                 data-busca="determinantes algebra "
                  onclick="abrir('conteudos/algebra/determinantes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/determinantes')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -381,7 +392,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/sistemas-lineares" data-assunto="Álgebra"
-                 data-busca="sistemas lineares algebra"
+                 data-busca="sistemas lineares algebra "
                  onclick="abrir('conteudos/algebra/sistemas-lineares')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/sistemas-lineares')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -392,7 +403,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/polinomios-e-equacoes-polinomiais" data-assunto="Álgebra"
-                 data-busca="polinomios e equacoes polinomiais algebra"
+                 data-busca="polinomios e equacoes polinomiais algebra "
                  onclick="abrir('conteudos/algebra/polinomios-e-equacoes-polinomiais')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/polinomios-e-equacoes-polinomiais')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -403,7 +414,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/numeros-complexos" data-assunto="Álgebra"
-                 data-busca="numeros complexos algebra"
+                 data-busca="numeros complexos algebra "
                  onclick="abrir('conteudos/algebra/numeros-complexos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/numeros-complexos')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
@@ -414,14 +425,14 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#7c3aed" data-caminho="conteudos/algebra/analise-combinatoria-e-binomio-de-newton" data-assunto="Álgebra"
-                 data-busca="analise combinatoria e binomio de newton algebra"
+                 data-busca="analise combinatoria e binomio de newton algebra principio fundamental da contagem fatorial permutacao simples permutacao com repeticao permutacao circular arranjo simples combinacao simples binomio de newton e triangulo de pascal"
                  onclick="abrir('conteudos/algebra/analise-combinatoria-e-binomio-de-newton')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/algebra/analise-combinatoria-e-binomio-de-newton')">
           <div class="cartao-topo"><span class="chip">Álgebra</span>
             <button class="estrela" title="Favoritar" aria-label="Favoritar"
               onclick="event.stopPropagation();favoritar('conteudos/algebra/analise-combinatoria-e-binomio-de-newton',this)">☆</button></div>
           <h3>Análise combinatória e binômio de Newton</h3>
-          <p>Listas, aulas e avaliações deste assunto.</p>
+          <p>8 subassuntos: Princípio fundamental da contagem, Fatorial, Permutação simples, Permutação com repetição, Permutação circular, Arranjo simples, Combinação simples, Binômio de Newton e triângulo de Pascal.</p>
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
       </div>
@@ -431,7 +442,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Funções <small>9 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem" data-assunto="Funções"
-                 data-busca="funcao: conceito, dominio, contradominio e imagem funcoes"
+                 data-busca="funcao: conceito, dominio, contradominio e imagem funcoes "
                  onclick="abrir('conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -442,7 +453,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/graficos-de-funcoes" data-assunto="Funções"
-                 data-busca="graficos de funcoes funcoes"
+                 data-busca="graficos de funcoes funcoes "
                  onclick="abrir('conteudos/funcoes/graficos-de-funcoes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/graficos-de-funcoes')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -453,7 +464,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-afim-e-funcao-linear" data-assunto="Funções"
-                 data-busca="funcao afim e funcao linear funcoes"
+                 data-busca="funcao afim e funcao linear funcoes "
                  onclick="abrir('conteudos/funcoes/funcao-afim-e-funcao-linear')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-afim-e-funcao-linear')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -464,7 +475,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-quadratica" data-assunto="Funções"
-                 data-busca="funcao quadratica funcoes"
+                 data-busca="funcao quadratica funcoes "
                  onclick="abrir('conteudos/funcoes/funcao-quadratica')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-quadratica')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -475,7 +486,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-modular" data-assunto="Funções"
-                 data-busca="funcao modular funcoes"
+                 data-busca="funcao modular funcoes "
                  onclick="abrir('conteudos/funcoes/funcao-modular')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-modular')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -486,7 +497,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/funcao-exponencial" data-assunto="Funções"
-                 data-busca="funcao exponencial funcoes"
+                 data-busca="funcao exponencial funcoes "
                  onclick="abrir('conteudos/funcoes/funcao-exponencial')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/funcao-exponencial')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -497,7 +508,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/equacoes-e-inequacoes-exponenciais" data-assunto="Funções"
-                 data-busca="equacoes e inequacoes exponenciais funcoes"
+                 data-busca="equacoes e inequacoes exponenciais funcoes "
                  onclick="abrir('conteudos/funcoes/equacoes-e-inequacoes-exponenciais')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/equacoes-e-inequacoes-exponenciais')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -508,7 +519,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/logaritmos-e-funcao-logaritmica" data-assunto="Funções"
-                 data-busca="logaritmos e funcao logaritmica funcoes"
+                 data-busca="logaritmos e funcao logaritmica funcoes "
                  onclick="abrir('conteudos/funcoes/logaritmos-e-funcao-logaritmica')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/logaritmos-e-funcao-logaritmica')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -519,7 +530,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#db2777" data-caminho="conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao" data-assunto="Funções"
-                 data-busca="modelagem com funcoes e taxas de variacao funcoes"
+                 data-busca="modelagem com funcoes e taxas de variacao funcoes "
                  onclick="abrir('conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao')">
           <div class="cartao-topo"><span class="chip">Funções</span>
@@ -536,7 +547,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Geometria <small>17 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/plano-cartesiano-e-pares-ordenados" data-assunto="Geometria"
-                 data-busca="plano cartesiano e pares ordenados geometria"
+                 data-busca="plano cartesiano e pares ordenados geometria "
                  onclick="abrir('conteudos/geometria/plano-cartesiano-e-pares-ordenados')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/plano-cartesiano-e-pares-ordenados')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -547,7 +558,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/angulos" data-assunto="Geometria"
-                 data-busca="angulos geometria"
+                 data-busca="angulos geometria "
                  onclick="abrir('conteudos/geometria/angulos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/angulos')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -558,7 +569,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/poligonos" data-assunto="Geometria"
-                 data-busca="poligonos geometria"
+                 data-busca="poligonos geometria "
                  onclick="abrir('conteudos/geometria/poligonos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/poligonos')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -569,7 +580,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/triangulos" data-assunto="Geometria"
-                 data-busca="triangulos geometria"
+                 data-busca="triangulos geometria "
                  onclick="abrir('conteudos/geometria/triangulos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/triangulos')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -580,7 +591,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/quadrilateros" data-assunto="Geometria"
-                 data-busca="quadrilateros geometria"
+                 data-busca="quadrilateros geometria "
                  onclick="abrir('conteudos/geometria/quadrilateros')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/quadrilateros')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -591,7 +602,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/circunferencia-e-circulo" data-assunto="Geometria"
-                 data-busca="circunferencia e circulo geometria"
+                 data-busca="circunferencia e circulo geometria "
                  onclick="abrir('conteudos/geometria/circunferencia-e-circulo')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/circunferencia-e-circulo')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -602,7 +613,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales" data-assunto="Geometria"
-                 data-busca="semelhanca de triangulos e teorema de tales geometria"
+                 data-busca="semelhanca de triangulos e teorema de tales geometria "
                  onclick="abrir('conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -613,7 +624,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas" data-assunto="Geometria"
-                 data-busca="teorema de pitagoras e relacoes metricas geometria"
+                 data-busca="teorema de pitagoras e relacoes metricas geometria "
                  onclick="abrir('conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -624,7 +635,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/transformacoes-geometricas-e-simetria" data-assunto="Geometria"
-                 data-busca="transformacoes geometricas e simetria geometria"
+                 data-busca="transformacoes geometricas e simetria geometria "
                  onclick="abrir('conteudos/geometria/transformacoes-geometricas-e-simetria')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/transformacoes-geometricas-e-simetria')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -635,7 +646,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz" data-assunto="Geometria"
-                 data-busca="construcoes geometricas: mediatriz e bissetriz geometria"
+                 data-busca="construcoes geometricas: mediatriz e bissetriz geometria "
                  onclick="abrir('conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -646,7 +657,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/perimetros-e-areas-de-figuras-planas" data-assunto="Geometria"
-                 data-busca="perimetros e areas de figuras planas geometria"
+                 data-busca="perimetros e areas de figuras planas geometria "
                  onclick="abrir('conteudos/geometria/perimetros-e-areas-de-figuras-planas')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/perimetros-e-areas-de-figuras-planas')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -657,7 +668,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/prismas-e-piramides" data-assunto="Geometria"
-                 data-busca="prismas e piramides geometria"
+                 data-busca="prismas e piramides geometria "
                  onclick="abrir('conteudos/geometria/prismas-e-piramides')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/prismas-e-piramides')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -668,7 +679,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/cilindro-cone-e-esfera" data-assunto="Geometria"
-                 data-busca="cilindro, cone e esfera geometria"
+                 data-busca="cilindro, cone e esfera geometria "
                  onclick="abrir('conteudos/geometria/cilindro-cone-e-esfera')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/cilindro-cone-e-esfera')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -679,7 +690,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/volumes-de-solidos-geometricos" data-assunto="Geometria"
-                 data-busca="volumes de solidos geometricos geometria"
+                 data-busca="volumes de solidos geometricos geometria "
                  onclick="abrir('conteudos/geometria/volumes-de-solidos-geometricos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/volumes-de-solidos-geometricos')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -690,7 +701,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/vistas-projecoes-e-plantas-baixas" data-assunto="Geometria"
-                 data-busca="vistas, projecoes e plantas baixas geometria"
+                 data-busca="vistas, projecoes e plantas baixas geometria "
                  onclick="abrir('conteudos/geometria/vistas-projecoes-e-plantas-baixas')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/vistas-projecoes-e-plantas-baixas')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -701,7 +712,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/geometria-analitica-ponto-e-reta" data-assunto="Geometria"
-                 data-busca="geometria analitica: ponto e reta geometria"
+                 data-busca="geometria analitica: ponto e reta geometria "
                  onclick="abrir('conteudos/geometria/geometria-analitica-ponto-e-reta')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/geometria-analitica-ponto-e-reta')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -712,7 +723,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0e7c5b" data-caminho="conteudos/geometria/geometria-analitica-circunferencia-e-conicas" data-assunto="Geometria"
-                 data-busca="geometria analitica: circunferencia e conicas geometria"
+                 data-busca="geometria analitica: circunferencia e conicas geometria "
                  onclick="abrir('conteudos/geometria/geometria-analitica-circunferencia-e-conicas')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/geometria/geometria-analitica-circunferencia-e-conicas')">
           <div class="cartao-topo"><span class="chip">Geometria</span>
@@ -729,7 +740,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Trigonometria <small>4 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo" data-assunto="Trigonometria"
-                 data-busca="razoes trigonometricas no triangulo retangulo trigonometria"
+                 data-busca="razoes trigonometricas no triangulo retangulo trigonometria "
                  onclick="abrir('conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo')">
           <div class="cartao-topo"><span class="chip">Trigonometria</span>
@@ -740,7 +751,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos" data-assunto="Trigonometria"
-                 data-busca="lei dos senos e lei dos cossenos trigonometria"
+                 data-busca="lei dos senos e lei dos cossenos trigonometria "
                  onclick="abrir('conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos')">
           <div class="cartao-topo"><span class="chip">Trigonometria</span>
@@ -751,7 +762,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/ciclo-trigonometrico" data-assunto="Trigonometria"
-                 data-busca="ciclo trigonometrico trigonometria"
+                 data-busca="ciclo trigonometrico trigonometria "
                  onclick="abrir('conteudos/trigonometria/ciclo-trigonometrico')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/ciclo-trigonometrico')">
           <div class="cartao-topo"><span class="chip">Trigonometria</span>
@@ -762,7 +773,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#d97706" data-caminho="conteudos/trigonometria/funcoes-trigonometricas" data-assunto="Trigonometria"
-                 data-busca="funcoes trigonometricas trigonometria"
+                 data-busca="funcoes trigonometricas trigonometria "
                  onclick="abrir('conteudos/trigonometria/funcoes-trigonometricas')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/trigonometria/funcoes-trigonometricas')">
           <div class="cartao-topo"><span class="chip">Trigonometria</span>
@@ -779,7 +790,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Grandezas e Medidas <small>3 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#0891b2" data-caminho="conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura" data-assunto="Grandezas e Medidas"
-                 data-busca="comprimento, massa, capacidade, tempo e temperatura grandezas e medidas"
+                 data-busca="comprimento, massa, capacidade, tempo e temperatura grandezas e medidas "
                  onclick="abrir('conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura')">
           <div class="cartao-topo"><span class="chip">Grandezas e Medidas</span>
@@ -790,7 +801,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0891b2" data-caminho="conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida" data-assunto="Grandezas e Medidas"
-                 data-busca="conversoes de unidades de medida grandezas e medidas"
+                 data-busca="conversoes de unidades de medida grandezas e medidas "
                  onclick="abrir('conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida')">
           <div class="cartao-topo"><span class="chip">Grandezas e Medidas</span>
@@ -801,7 +812,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#0891b2" data-caminho="conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade" data-assunto="Grandezas e Medidas"
-                 data-busca="escalas, velocidade e densidade grandezas e medidas"
+                 data-busca="escalas, velocidade e densidade grandezas e medidas "
                  onclick="abrir('conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade')">
           <div class="cartao-topo"><span class="chip">Grandezas e Medidas</span>
@@ -818,7 +829,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Probabilidade e Estatística <small>8 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados" data-assunto="Probabilidade e Estatística"
-                 data-busca="coleta e organizacao de dados probabilidade e estatistica"
+                 data-busca="coleta e organizacao de dados probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -829,7 +840,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/tabelas-e-graficos" data-assunto="Probabilidade e Estatística"
-                 data-busca="tabelas e graficos probabilidade e estatistica"
+                 data-busca="tabelas e graficos probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/tabelas-e-graficos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/tabelas-e-graficos')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -840,7 +851,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/media-mediana-e-moda" data-assunto="Probabilidade e Estatística"
-                 data-busca="media, mediana e moda probabilidade e estatistica"
+                 data-busca="media, mediana e moda probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/media-mediana-e-moda')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/media-mediana-e-moda')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -851,7 +862,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao" data-assunto="Probabilidade e Estatística"
-                 data-busca="variancia e desvio padrao probabilidade e estatistica"
+                 data-busca="variancia e desvio padrao probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -862,7 +873,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria" data-assunto="Probabilidade e Estatística"
-                 data-busca="pesquisa amostral e censitaria probabilidade e estatistica"
+                 data-busca="pesquisa amostral e censitaria probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -873,7 +884,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/probabilidade-simples" data-assunto="Probabilidade e Estatística"
-                 data-busca="probabilidade simples probabilidade e estatistica"
+                 data-busca="probabilidade simples probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/probabilidade-simples')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/probabilidade-simples')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -884,7 +895,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes" data-assunto="Probabilidade e Estatística"
-                 data-busca="probabilidade condicional e eventos independentes probabilidade e estatistica"
+                 data-busca="probabilidade condicional e eventos independentes probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -895,7 +906,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#4f46e5" data-caminho="conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos" data-assunto="Probabilidade e Estatística"
-                 data-busca="analise critica de dados e graficos probabilidade e estatistica"
+                 data-busca="analise critica de dados e graficos probabilidade e estatistica "
                  onclick="abrir('conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos')">
           <div class="cartao-topo"><span class="chip">Probabilidade e Estatística</span>
@@ -912,7 +923,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Matemática Financeira <small>3 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#15803d" data-caminho="conteudos/matematica-financeira/porcentagem" data-assunto="Matemática Financeira"
-                 data-busca="porcentagem matematica financeira"
+                 data-busca="porcentagem matematica financeira "
                  onclick="abrir('conteudos/matematica-financeira/porcentagem')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/matematica-financeira/porcentagem')">
           <div class="cartao-topo"><span class="chip">Matemática Financeira</span>
@@ -923,7 +934,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#15803d" data-caminho="conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas" data-assunto="Matemática Financeira"
-                 data-busca="acrescimos, descontos e porcentagens sucessivas matematica financeira"
+                 data-busca="acrescimos, descontos e porcentagens sucessivas matematica financeira "
                  onclick="abrir('conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas')">
           <div class="cartao-topo"><span class="chip">Matemática Financeira</span>
@@ -934,7 +945,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#15803d" data-caminho="conteudos/matematica-financeira/juros-simples-e-juros-compostos" data-assunto="Matemática Financeira"
-                 data-busca="juros simples e juros compostos matematica financeira"
+                 data-busca="juros simples e juros compostos matematica financeira "
                  onclick="abrir('conteudos/matematica-financeira/juros-simples-e-juros-compostos')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/matematica-financeira/juros-simples-e-juros-compostos')">
           <div class="cartao-topo"><span class="chip">Matemática Financeira</span>
@@ -951,7 +962,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
         Revisão e Avaliações <small>3 temas</small></h2>
       <div class="grade">
         <article class="cartao" style="--cor:#b91c1c" data-caminho="conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares" data-assunto="Revisão e Avaliações"
-                 data-busca="revisao para enem e vestibulares revisao e avaliacoes"
+                 data-busca="revisao para enem e vestibulares revisao e avaliacoes "
                  onclick="abrir('conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares')">
           <div class="cartao-topo"><span class="chip">Revisão e Avaliações</span>
@@ -962,7 +973,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#b91c1c" data-caminho="conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas" data-assunto="Revisão e Avaliações"
-                 data-busca="simulados e resolucao de problemas revisao e avaliacoes"
+                 data-busca="simulados e resolucao de problemas revisao e avaliacoes "
                  onclick="abrir('conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas')">
           <div class="cartao-topo"><span class="chip">Revisão e Avaliações</span>
@@ -973,7 +984,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
           <span class="abrir">Abrir assunto <span aria-hidden="true">→</span></span>
         </article>
         <article class="cartao" style="--cor:#b91c1c" data-caminho="conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens" data-assunto="Revisão e Avaliações"
-                 data-busca="recomposicao das aprendizagens revisao e avaliacoes"
+                 data-busca="recomposicao das aprendizagens revisao e avaliacoes "
                  onclick="abrir('conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens')" tabindex="0" role="button"
                  onkeydown="if(event.key==='Enter')abrir('conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens')">
           <div class="cartao-topo"><span class="chip">Revisão e Avaliações</span>
@@ -998,7 +1009,7 @@ footer{color:var(--suave);text-align:center;padding:26px 16px 44px;font-size:14p
 
 <script>
 const OWNER="claudiosfcati", REPO="matematica-prof-claudio", BRANCH="main";
-const DADOS=[{"assunto": "Números", "titulo": "Sistema de numeração decimal", "caminho": "conteudos/numeros/sistema-de-numeracao-decimal"}, {"assunto": "Números", "titulo": "Operações com números naturais", "caminho": "conteudos/numeros/operacoes-com-numeros-naturais"}, {"assunto": "Números", "titulo": "Múltiplos, divisores, números primos, MMC e MDC", "caminho": "conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc"}, {"assunto": "Números", "titulo": "Números inteiros", "caminho": "conteudos/numeros/numeros-inteiros"}, {"assunto": "Números", "titulo": "Números racionais", "caminho": "conteudos/numeros/numeros-racionais"}, {"assunto": "Números", "titulo": "Frações", "caminho": "conteudos/numeros/fracoes"}, {"assunto": "Números", "titulo": "Números decimais", "caminho": "conteudos/numeros/numeros-decimais"}, {"assunto": "Números", "titulo": "Dízimas periódicas e fração geratriz", "caminho": "conteudos/numeros/dizimas-periodicas-e-fracao-geratriz"}, {"assunto": "Números", "titulo": "Números irracionais e números reais", "caminho": "conteudos/numeros/numeros-irracionais-e-numeros-reais"}, {"assunto": "Números", "titulo": "Conjuntos numéricos e intervalos reais", "caminho": "conteudos/numeros/conjuntos-numericos-e-intervalos-reais"}, {"assunto": "Números", "titulo": "Potenciação", "caminho": "conteudos/numeros/potenciacao"}, {"assunto": "Números", "titulo": "Radiciação", "caminho": "conteudos/numeros/radiciacao"}, {"assunto": "Números", "titulo": "Notação científica", "caminho": "conteudos/numeros/notacao-cientifica"}, {"assunto": "Álgebra", "titulo": "Expressões algébricas e valor numérico", "caminho": "conteudos/algebra/expressoes-algebricas-e-valor-numerico"}, {"assunto": "Álgebra", "titulo": "Produtos notáveis", "caminho": "conteudos/algebra/produtos-notaveis"}, {"assunto": "Álgebra", "titulo": "Fatoração", "caminho": "conteudos/algebra/fatoracao"}, {"assunto": "Álgebra", "titulo": "Equações do 1º grau", "caminho": "conteudos/algebra/equacoes-do-1o-grau"}, {"assunto": "Álgebra", "titulo": "Inequações", "caminho": "conteudos/algebra/inequacoes"}, {"assunto": "Álgebra", "titulo": "Sistemas de equações", "caminho": "conteudos/algebra/sistemas-de-equacoes"}, {"assunto": "Álgebra", "titulo": "Equações do 2º grau", "caminho": "conteudos/algebra/equacoes-do-2o-grau"}, {"assunto": "Álgebra", "titulo": "Razão, proporção e regra de três", "caminho": "conteudos/algebra/razao-proporcao-e-regra-de-tres"}, {"assunto": "Álgebra", "titulo": "Sequências e padrões", "caminho": "conteudos/algebra/sequencias-e-padroes"}, {"assunto": "Álgebra", "titulo": "Progressão aritmética (PA)", "caminho": "conteudos/algebra/progressao-aritmetica-pa"}, {"assunto": "Álgebra", "titulo": "Progressão geométrica (PG)", "caminho": "conteudos/algebra/progressao-geometrica-pg"}, {"assunto": "Álgebra", "titulo": "Matrizes", "caminho": "conteudos/algebra/matrizes"}, {"assunto": "Álgebra", "titulo": "Determinantes", "caminho": "conteudos/algebra/determinantes"}, {"assunto": "Álgebra", "titulo": "Sistemas lineares", "caminho": "conteudos/algebra/sistemas-lineares"}, {"assunto": "Álgebra", "titulo": "Polinômios e equações polinomiais", "caminho": "conteudos/algebra/polinomios-e-equacoes-polinomiais"}, {"assunto": "Álgebra", "titulo": "Números complexos", "caminho": "conteudos/algebra/numeros-complexos"}, {"assunto": "Álgebra", "titulo": "Análise combinatória e binômio de Newton", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton"}, {"assunto": "Funções", "titulo": "Função: conceito, domínio, contradomínio e imagem", "caminho": "conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem"}, {"assunto": "Funções", "titulo": "Gráficos de funções", "caminho": "conteudos/funcoes/graficos-de-funcoes"}, {"assunto": "Funções", "titulo": "Função afim e função linear", "caminho": "conteudos/funcoes/funcao-afim-e-funcao-linear"}, {"assunto": "Funções", "titulo": "Função quadrática", "caminho": "conteudos/funcoes/funcao-quadratica"}, {"assunto": "Funções", "titulo": "Função modular", "caminho": "conteudos/funcoes/funcao-modular"}, {"assunto": "Funções", "titulo": "Função exponencial", "caminho": "conteudos/funcoes/funcao-exponencial"}, {"assunto": "Funções", "titulo": "Equações e inequações exponenciais", "caminho": "conteudos/funcoes/equacoes-e-inequacoes-exponenciais"}, {"assunto": "Funções", "titulo": "Logaritmos e função logarítmica", "caminho": "conteudos/funcoes/logaritmos-e-funcao-logaritmica"}, {"assunto": "Funções", "titulo": "Modelagem com funções e taxas de variação", "caminho": "conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao"}, {"assunto": "Geometria", "titulo": "Plano cartesiano e pares ordenados", "caminho": "conteudos/geometria/plano-cartesiano-e-pares-ordenados"}, {"assunto": "Geometria", "titulo": "Ângulos", "caminho": "conteudos/geometria/angulos"}, {"assunto": "Geometria", "titulo": "Polígonos", "caminho": "conteudos/geometria/poligonos"}, {"assunto": "Geometria", "titulo": "Triângulos", "caminho": "conteudos/geometria/triangulos"}, {"assunto": "Geometria", "titulo": "Quadriláteros", "caminho": "conteudos/geometria/quadrilateros"}, {"assunto": "Geometria", "titulo": "Circunferência e círculo", "caminho": "conteudos/geometria/circunferencia-e-circulo"}, {"assunto": "Geometria", "titulo": "Semelhança de triângulos e Teorema de Tales", "caminho": "conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales"}, {"assunto": "Geometria", "titulo": "Teorema de Pitágoras e relações métricas", "caminho": "conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas"}, {"assunto": "Geometria", "titulo": "Transformações geométricas e simetria", "caminho": "conteudos/geometria/transformacoes-geometricas-e-simetria"}, {"assunto": "Geometria", "titulo": "Construções geométricas: mediatriz e bissetriz", "caminho": "conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz"}, {"assunto": "Geometria", "titulo": "Perímetros e áreas de figuras planas", "caminho": "conteudos/geometria/perimetros-e-areas-de-figuras-planas"}, {"assunto": "Geometria", "titulo": "Prismas e pirâmides", "caminho": "conteudos/geometria/prismas-e-piramides"}, {"assunto": "Geometria", "titulo": "Cilindro, cone e esfera", "caminho": "conteudos/geometria/cilindro-cone-e-esfera"}, {"assunto": "Geometria", "titulo": "Volumes de sólidos geométricos", "caminho": "conteudos/geometria/volumes-de-solidos-geometricos"}, {"assunto": "Geometria", "titulo": "Vistas, projeções e plantas baixas", "caminho": "conteudos/geometria/vistas-projecoes-e-plantas-baixas"}, {"assunto": "Geometria", "titulo": "Geometria analítica: ponto e reta", "caminho": "conteudos/geometria/geometria-analitica-ponto-e-reta"}, {"assunto": "Geometria", "titulo": "Geometria analítica: circunferência e cônicas", "caminho": "conteudos/geometria/geometria-analitica-circunferencia-e-conicas"}, {"assunto": "Trigonometria", "titulo": "Razões trigonométricas no triângulo retângulo", "caminho": "conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo"}, {"assunto": "Trigonometria", "titulo": "Lei dos senos e lei dos cossenos", "caminho": "conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos"}, {"assunto": "Trigonometria", "titulo": "Ciclo trigonométrico", "caminho": "conteudos/trigonometria/ciclo-trigonometrico"}, {"assunto": "Trigonometria", "titulo": "Funções trigonométricas", "caminho": "conteudos/trigonometria/funcoes-trigonometricas"}, {"assunto": "Grandezas e Medidas", "titulo": "Comprimento, massa, capacidade, tempo e temperatura", "caminho": "conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura"}, {"assunto": "Grandezas e Medidas", "titulo": "Conversões de unidades de medida", "caminho": "conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida"}, {"assunto": "Grandezas e Medidas", "titulo": "Escalas, velocidade e densidade", "caminho": "conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade"}, {"assunto": "Probabilidade e Estatística", "titulo": "Coleta e organização de dados", "caminho": "conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados"}, {"assunto": "Probabilidade e Estatística", "titulo": "Tabelas e gráficos", "caminho": "conteudos/probabilidade-e-estatistica/tabelas-e-graficos"}, {"assunto": "Probabilidade e Estatística", "titulo": "Média, mediana e moda", "caminho": "conteudos/probabilidade-e-estatistica/media-mediana-e-moda"}, {"assunto": "Probabilidade e Estatística", "titulo": "Variância e desvio padrão", "caminho": "conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao"}, {"assunto": "Probabilidade e Estatística", "titulo": "Pesquisa amostral e censitária", "caminho": "conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria"}, {"assunto": "Probabilidade e Estatística", "titulo": "Probabilidade simples", "caminho": "conteudos/probabilidade-e-estatistica/probabilidade-simples"}, {"assunto": "Probabilidade e Estatística", "titulo": "Probabilidade condicional e eventos independentes", "caminho": "conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes"}, {"assunto": "Probabilidade e Estatística", "titulo": "Análise crítica de dados e gráficos", "caminho": "conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos"}, {"assunto": "Matemática Financeira", "titulo": "Porcentagem", "caminho": "conteudos/matematica-financeira/porcentagem"}, {"assunto": "Matemática Financeira", "titulo": "Acréscimos, descontos e porcentagens sucessivas", "caminho": "conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas"}, {"assunto": "Matemática Financeira", "titulo": "Juros simples e juros compostos", "caminho": "conteudos/matematica-financeira/juros-simples-e-juros-compostos"}, {"assunto": "Revisão e Avaliações", "titulo": "Revisão para ENEM e vestibulares", "caminho": "conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares"}, {"assunto": "Revisão e Avaliações", "titulo": "Simulados e resolução de problemas", "caminho": "conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas"}, {"assunto": "Revisão e Avaliações", "titulo": "Recomposição das aprendizagens", "caminho": "conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens"}];
+const DADOS=[{"assunto": "Números", "titulo": "Sistema de numeração decimal", "caminho": "conteudos/numeros/sistema-de-numeracao-decimal", "subassuntos": []}, {"assunto": "Números", "titulo": "Operações com números naturais", "caminho": "conteudos/numeros/operacoes-com-numeros-naturais", "subassuntos": []}, {"assunto": "Números", "titulo": "Múltiplos, divisores, números primos, MMC e MDC", "caminho": "conteudos/numeros/multiplos-divisores-numeros-primos-mmc-e-mdc", "subassuntos": []}, {"assunto": "Números", "titulo": "Números inteiros", "caminho": "conteudos/numeros/numeros-inteiros", "subassuntos": []}, {"assunto": "Números", "titulo": "Números racionais", "caminho": "conteudos/numeros/numeros-racionais", "subassuntos": []}, {"assunto": "Números", "titulo": "Frações", "caminho": "conteudos/numeros/fracoes", "subassuntos": []}, {"assunto": "Números", "titulo": "Números decimais", "caminho": "conteudos/numeros/numeros-decimais", "subassuntos": []}, {"assunto": "Números", "titulo": "Dízimas periódicas e fração geratriz", "caminho": "conteudos/numeros/dizimas-periodicas-e-fracao-geratriz", "subassuntos": []}, {"assunto": "Números", "titulo": "Números irracionais e números reais", "caminho": "conteudos/numeros/numeros-irracionais-e-numeros-reais", "subassuntos": []}, {"assunto": "Números", "titulo": "Conjuntos numéricos e intervalos reais", "caminho": "conteudos/numeros/conjuntos-numericos-e-intervalos-reais", "subassuntos": []}, {"assunto": "Números", "titulo": "Potenciação", "caminho": "conteudos/numeros/potenciacao", "subassuntos": []}, {"assunto": "Números", "titulo": "Radiciação", "caminho": "conteudos/numeros/radiciacao", "subassuntos": []}, {"assunto": "Números", "titulo": "Notação científica", "caminho": "conteudos/numeros/notacao-cientifica", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Expressões algébricas e valor numérico", "caminho": "conteudos/algebra/expressoes-algebricas-e-valor-numerico", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Produtos notáveis", "caminho": "conteudos/algebra/produtos-notaveis", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Fatoração", "caminho": "conteudos/algebra/fatoracao", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Equações do 1º grau", "caminho": "conteudos/algebra/equacoes-do-1o-grau", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Inequações", "caminho": "conteudos/algebra/inequacoes", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Sistemas de equações", "caminho": "conteudos/algebra/sistemas-de-equacoes", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Equações do 2º grau", "caminho": "conteudos/algebra/equacoes-do-2o-grau", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Razão, proporção e regra de três", "caminho": "conteudos/algebra/razao-proporcao-e-regra-de-tres", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Sequências e padrões", "caminho": "conteudos/algebra/sequencias-e-padroes", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Progressão aritmética (PA)", "caminho": "conteudos/algebra/progressao-aritmetica-pa", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Progressão geométrica (PG)", "caminho": "conteudos/algebra/progressao-geometrica-pg", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Matrizes", "caminho": "conteudos/algebra/matrizes", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Determinantes", "caminho": "conteudos/algebra/determinantes", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Sistemas lineares", "caminho": "conteudos/algebra/sistemas-lineares", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Polinômios e equações polinomiais", "caminho": "conteudos/algebra/polinomios-e-equacoes-polinomiais", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Números complexos", "caminho": "conteudos/algebra/numeros-complexos", "subassuntos": []}, {"assunto": "Álgebra", "titulo": "Análise combinatória e binômio de Newton", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton", "subassuntos": [{"titulo": "Princípio fundamental da contagem", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/principio-fundamental-da-contagem"}, {"titulo": "Fatorial", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/fatorial"}, {"titulo": "Permutação simples", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/permutacao-simples"}, {"titulo": "Permutação com repetição", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/permutacao-com-repeticao"}, {"titulo": "Permutação circular", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/permutacao-circular"}, {"titulo": "Arranjo simples", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/arranjo-simples"}, {"titulo": "Combinação simples", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/combinacao-simples"}, {"titulo": "Binômio de Newton e triângulo de Pascal", "caminho": "conteudos/algebra/analise-combinatoria-e-binomio-de-newton/binomio-de-newton-e-triangulo-de-pascal"}]}, {"assunto": "Funções", "titulo": "Função: conceito, domínio, contradomínio e imagem", "caminho": "conteudos/funcoes/funcao-conceito-dominio-contradominio-e-imagem", "subassuntos": []}, {"assunto": "Funções", "titulo": "Gráficos de funções", "caminho": "conteudos/funcoes/graficos-de-funcoes", "subassuntos": []}, {"assunto": "Funções", "titulo": "Função afim e função linear", "caminho": "conteudos/funcoes/funcao-afim-e-funcao-linear", "subassuntos": []}, {"assunto": "Funções", "titulo": "Função quadrática", "caminho": "conteudos/funcoes/funcao-quadratica", "subassuntos": []}, {"assunto": "Funções", "titulo": "Função modular", "caminho": "conteudos/funcoes/funcao-modular", "subassuntos": []}, {"assunto": "Funções", "titulo": "Função exponencial", "caminho": "conteudos/funcoes/funcao-exponencial", "subassuntos": []}, {"assunto": "Funções", "titulo": "Equações e inequações exponenciais", "caminho": "conteudos/funcoes/equacoes-e-inequacoes-exponenciais", "subassuntos": []}, {"assunto": "Funções", "titulo": "Logaritmos e função logarítmica", "caminho": "conteudos/funcoes/logaritmos-e-funcao-logaritmica", "subassuntos": []}, {"assunto": "Funções", "titulo": "Modelagem com funções e taxas de variação", "caminho": "conteudos/funcoes/modelagem-com-funcoes-e-taxas-de-variacao", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Plano cartesiano e pares ordenados", "caminho": "conteudos/geometria/plano-cartesiano-e-pares-ordenados", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Ângulos", "caminho": "conteudos/geometria/angulos", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Polígonos", "caminho": "conteudos/geometria/poligonos", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Triângulos", "caminho": "conteudos/geometria/triangulos", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Quadriláteros", "caminho": "conteudos/geometria/quadrilateros", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Circunferência e círculo", "caminho": "conteudos/geometria/circunferencia-e-circulo", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Semelhança de triângulos e Teorema de Tales", "caminho": "conteudos/geometria/semelhanca-de-triangulos-e-teorema-de-tales", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Teorema de Pitágoras e relações métricas", "caminho": "conteudos/geometria/teorema-de-pitagoras-e-relacoes-metricas", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Transformações geométricas e simetria", "caminho": "conteudos/geometria/transformacoes-geometricas-e-simetria", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Construções geométricas: mediatriz e bissetriz", "caminho": "conteudos/geometria/construcoes-geometricas-mediatriz-e-bissetriz", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Perímetros e áreas de figuras planas", "caminho": "conteudos/geometria/perimetros-e-areas-de-figuras-planas", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Prismas e pirâmides", "caminho": "conteudos/geometria/prismas-e-piramides", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Cilindro, cone e esfera", "caminho": "conteudos/geometria/cilindro-cone-e-esfera", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Volumes de sólidos geométricos", "caminho": "conteudos/geometria/volumes-de-solidos-geometricos", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Vistas, projeções e plantas baixas", "caminho": "conteudos/geometria/vistas-projecoes-e-plantas-baixas", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Geometria analítica: ponto e reta", "caminho": "conteudos/geometria/geometria-analitica-ponto-e-reta", "subassuntos": []}, {"assunto": "Geometria", "titulo": "Geometria analítica: circunferência e cônicas", "caminho": "conteudos/geometria/geometria-analitica-circunferencia-e-conicas", "subassuntos": []}, {"assunto": "Trigonometria", "titulo": "Razões trigonométricas no triângulo retângulo", "caminho": "conteudos/trigonometria/razoes-trigonometricas-no-triangulo-retangulo", "subassuntos": []}, {"assunto": "Trigonometria", "titulo": "Lei dos senos e lei dos cossenos", "caminho": "conteudos/trigonometria/lei-dos-senos-e-lei-dos-cossenos", "subassuntos": []}, {"assunto": "Trigonometria", "titulo": "Ciclo trigonométrico", "caminho": "conteudos/trigonometria/ciclo-trigonometrico", "subassuntos": []}, {"assunto": "Trigonometria", "titulo": "Funções trigonométricas", "caminho": "conteudos/trigonometria/funcoes-trigonometricas", "subassuntos": []}, {"assunto": "Grandezas e Medidas", "titulo": "Comprimento, massa, capacidade, tempo e temperatura", "caminho": "conteudos/grandezas-e-medidas/comprimento-massa-capacidade-tempo-e-temperatura", "subassuntos": []}, {"assunto": "Grandezas e Medidas", "titulo": "Conversões de unidades de medida", "caminho": "conteudos/grandezas-e-medidas/conversoes-de-unidades-de-medida", "subassuntos": []}, {"assunto": "Grandezas e Medidas", "titulo": "Escalas, velocidade e densidade", "caminho": "conteudos/grandezas-e-medidas/escalas-velocidade-e-densidade", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Coleta e organização de dados", "caminho": "conteudos/probabilidade-e-estatistica/coleta-e-organizacao-de-dados", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Tabelas e gráficos", "caminho": "conteudos/probabilidade-e-estatistica/tabelas-e-graficos", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Média, mediana e moda", "caminho": "conteudos/probabilidade-e-estatistica/media-mediana-e-moda", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Variância e desvio padrão", "caminho": "conteudos/probabilidade-e-estatistica/variancia-e-desvio-padrao", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Pesquisa amostral e censitária", "caminho": "conteudos/probabilidade-e-estatistica/pesquisa-amostral-e-censitaria", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Probabilidade simples", "caminho": "conteudos/probabilidade-e-estatistica/probabilidade-simples", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Probabilidade condicional e eventos independentes", "caminho": "conteudos/probabilidade-e-estatistica/probabilidade-condicional-e-eventos-independentes", "subassuntos": []}, {"assunto": "Probabilidade e Estatística", "titulo": "Análise crítica de dados e gráficos", "caminho": "conteudos/probabilidade-e-estatistica/analise-critica-de-dados-e-graficos", "subassuntos": []}, {"assunto": "Matemática Financeira", "titulo": "Porcentagem", "caminho": "conteudos/matematica-financeira/porcentagem", "subassuntos": []}, {"assunto": "Matemática Financeira", "titulo": "Acréscimos, descontos e porcentagens sucessivas", "caminho": "conteudos/matematica-financeira/acrescimos-descontos-e-porcentagens-sucessivas", "subassuntos": []}, {"assunto": "Matemática Financeira", "titulo": "Juros simples e juros compostos", "caminho": "conteudos/matematica-financeira/juros-simples-e-juros-compostos", "subassuntos": []}, {"assunto": "Revisão e Avaliações", "titulo": "Revisão para ENEM e vestibulares", "caminho": "conteudos/revisao-e-avaliacoes/revisao-para-enem-e-vestibulares", "subassuntos": []}, {"assunto": "Revisão e Avaliações", "titulo": "Simulados e resolução de problemas", "caminho": "conteudos/revisao-e-avaliacoes/simulados-e-resolucao-de-problemas", "subassuntos": []}, {"assunto": "Revisão e Avaliações", "titulo": "Recomposição das aprendizagens", "caminho": "conteudos/revisao-e-avaliacoes/recomposicao-das-aprendizagens", "subassuntos": []}];
 let assuntoAtual="Todos", termo="";
 const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 let favoritos=new Set();
@@ -1055,29 +1066,75 @@ function linkArquivo(a,caminho){
   if(/\.html?$/i.test(a.name))return"https://"+OWNER+".github.io/"+REPO+"/"+caminho+"/"+encodeURIComponent(a.name);
   return a.download_url;
 }
-async function abrir(caminho){
+let arvorePromise=null;
+function carregarArvore(){
+  if(!arvorePromise){
+    arvorePromise=fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/git/trees/"+BRANCH+"?recursive=1")
+      .then(r=>{ if(!r.ok)throw new Error(r.status); return r.json(); })
+      .then(j=>(j.tree||[]).filter(x=>x.type==="blob"));
+  }
+  return arvorePromise;
+}
+function arquivosDaPasta(arvore,pasta){
+  return arvore.filter(x=>{
+    if(!x.path.startsWith(pasta+"/"))return false;
+    const resto=x.path.slice(pasta.length+1);
+    return !resto.includes("/") && resto!==".gitkeep";
+  }).map(x=>({name:x.path.split("/").pop(), path:x.path,
+    download_url:"https://raw.githubusercontent.com/"+OWNER+"/"+REPO+"/"+BRANCH+"/"+x.path}));
+}
+function filtrarTipo(tipo,botao){
+  document.querySelectorAll(".ftipo").forEach(b=>b.classList.toggle("ativo",b===botao));
+  document.querySelectorAll("#arquivos .arquivo").forEach(a=>{
+    a.style.display=(tipo==="Todos"||a.dataset.tipo===tipo)?"":"none";
+  });
+}
+async function abrir(caminho, subCaminho){
   const d=DADOS.find(x=>x.caminho===caminho);
+  const subs=d.subassuntos||[];
+  const sub=subs.find(x=>x.caminho===subCaminho)||null;
+  const pastaAtual=sub?sub.caminho:caminho;
+  const rotulo=sub?sub.titulo:"Geral do assunto";
   const caixa=document.getElementById("detalhe");
-  const enviar="https://github.com/"+OWNER+"/"+REPO+"/upload/"+BRANCH+"/"+caminho;
-  const pasta="https://github.com/"+OWNER+"/"+REPO+"/tree/"+BRANCH+"/"+caminho;
+  const enviar="https://github.com/"+OWNER+"/"+REPO+"/upload/"+BRANCH+"/"+pastaAtual;
+  const pasta="https://github.com/"+OWNER+"/"+REPO+"/tree/"+BRANCH+"/"+pastaAtual;
+  let trilha="";
+  if(subs.length){
+    const linha=(ordem,nome,alvo,ativo)=>'<button class="sub'+(ativo?" ativo":"")+
+      '" onclick="abrir(\''+caminho+'\''+(alvo?',\''+alvo+'\'':'')+')">'+
+      '<span class="ordem">'+ordem+'</span><span class="nome">'+nome+'</span>'+
+      '<span class="qtd" data-qtd="'+(alvo||caminho)+'">…</span></button>';
+    trilha='<div class="subassuntos" aria-label="Subassuntos em ordem de aula">'+
+      linha("★","Geral do assunto — provas e revisão",null,!sub)+
+      subs.map((x,i)=>linha(String(i+1).padStart(2,"0"),x.titulo,x.caminho,!!sub&&x.caminho===sub.caminho)).join("")+
+      '</div>';
+  }
+  const filtros='<div class="filtros-tipo">'+
+    ["Todos","Lista de exercícios","Aula","Avaliação","Material"].map((t,i)=>
+      '<button class="ftipo'+(i===0?" ativo":"")+'" onclick="filtrarTipo(\''+t+'\',this)">'+t+'</button>').join("")+
+    '</div>';
   caixa.style.display="block";
-  caixa.innerHTML='<div class="trilha">'+d.assunto+'</div><h2>'+d.titulo+'</h2>'+
+  caixa.innerHTML='<div class="trilha">'+d.assunto+(sub?' · '+sub.titulo:'')+'</div><h2>'+d.titulo+'</h2>'+trilha+
     '<div class="botoes">'+
-    '<a class="botao principal" href="'+enviar+'" target="_blank" rel="noopener">⬆ Enviar arquivo para esta aula</a>'+
+    '<a class="botao principal" href="'+enviar+'" target="_blank" rel="noopener">⬆ Enviar arquivo'+(subs.length?' para '+rotulo:' para esta aula')+'</a>'+
     '<a class="botao" href="'+pasta+'" target="_blank" rel="noopener">Abrir pasta no GitHub</a>'+
     '<button class="botao" onclick="document.getElementById(\'detalhe\').style.display=\'none\'">Fechar</button></div>'+
-    '<h3>Arquivos deste assunto</h3><div id="arquivos"><p class="vazio">Carregando arquivos…</p></div>';
+    '<h3>Arquivos'+(subs.length?' de '+rotulo:' deste assunto')+'</h3>'+filtros+
+    '<div id="arquivos"><p class="vazio">Carregando arquivos…</p></div>';
   caixa.scrollIntoView({behavior:"smooth",block:"start"});
   const alvo=document.getElementById("arquivos");
   try{
-    const r=await fetch("https://api.github.com/repos/"+OWNER+"/"+REPO+"/contents/"+caminho+"?ref="+BRANCH);
-    if(!r.ok)throw new Error(r.status);
-    const arquivos=(await r.json()).filter(a=>a.type==="file"&&a.name!==".gitkeep");
+    const arvore=await carregarArvore();
+    document.querySelectorAll("[data-qtd]").forEach(el=>{
+      const n=arquivosDaPasta(arvore,el.dataset.qtd).length;
+      el.textContent=n===0?"sem arquivos":n===1?"1 arquivo":n+" arquivos";
+    });
+    const arquivos=arquivosDaPasta(arvore,pastaAtual);
     alvo.innerHTML=arquivos.length?arquivos.map(a=>
-      '<div class="arquivo"><a href="'+linkArquivo(a,caminho)+'" target="_blank" rel="noopener">📄 '+a.name+'</a><span class="tipo">'+tipoArquivo(a.name)+'</span></div>').join("")
-      :'<p class="vazio">Ainda não há arquivos neste assunto. Use o botão verde acima para enviar o primeiro — por exemplo, a lista de exercícios.</p>';
+      '<div class="arquivo" data-tipo="'+tipoArquivo(a.name)+'"><a href="'+linkArquivo(a,pastaAtual)+'" target="_blank" rel="noopener">📄 '+a.name+'</a><span class="tipo">'+tipoArquivo(a.name)+'</span></div>').join("")
+      :'<p class="vazio">Ainda não há arquivos aqui. Use o botão verde acima para enviar o primeiro — por exemplo, a lista de exercícios.</p>';
   }catch(e){
-    alvo.innerHTML='<p class="vazio">Não consegui listar os arquivos agora (o repositório pode ainda não estar publicado). Depois de publicado, os arquivos enviados aparecem aqui automaticamente.</p>';
+    alvo.innerHTML='<p class="vazio">Não consegui listar os arquivos agora. Tente atualizar a página em instantes.</p>';
   }
 }
 marcarEstrelas();
