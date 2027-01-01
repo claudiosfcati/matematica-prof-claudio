@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Equação do 2º grau — Aula completa | Matemática do Prof. Claudio</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:#eef1f8;color:#141d33;line-height:1.65}
+  header{background:linear-gradient(135deg,#2e1065,#7c3aed 65%,#a855f7);color:#fff;padding:44px 20px 36px}
+  .wrap{max-width:920px;margin:0 auto;padding:0 18px}
+  header .trilha{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;opacity:.85}
+  h1{margin:8px 0 10px;font-size:clamp(28px,5vw,42px);line-height:1.15}
+  header p{margin:0;max-width:680px;opacity:.95}
+  nav.sumario{position:sticky;top:0;z-index:10;background:rgba(238,241,248,.96);border-bottom:1px solid #dde3f0;padding:10px 0}
+  nav.sumario .wrap{display:flex;gap:8px;flex-wrap:wrap}
+  nav.sumario a{background:#fff;border:2px solid #dde3f0;color:#141d33;text-decoration:none;font-weight:700;font-size:13px;padding:7px 13px;border-radius:999px}
+  nav.sumario a:hover{border-color:#7c3aed;color:#7c3aed}
+  section{background:#fff;border:1px solid #dde3f0;border-radius:20px;padding:28px;margin:22px 0}
+  h2{margin:0 0 6px;font-size:25px;color:#2e1065}
+  h2 .num{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;border-radius:50%;background:#7c3aed;color:#fff;font-size:16px;margin-right:10px;vertical-align:middle}
+  h3{margin:22px 0 6px;font-size:18px;color:#2e1065}
+  p{margin:10px 0}
+  .objetivos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px}
+  .objetivo{background:#f5f0ff;border:1px solid #e2d4fb;border-radius:14px;padding:14px 16px;font-size:15px}
+  .destaque{background:#f5f0ff;border-left:5px solid #7c3aed;border-radius:0 14px 14px 0;padding:16px 20px;margin:16px 0}
+  .atencao{background:#fff7e6;border-left:5px solid #d97706;border-radius:0 14px 14px 0;padding:16px 20px;margin:16px 0}
+  .formula{font-size:clamp(19px,3.4vw,26px);font-weight:800;text-align:center;color:#2e1065;background:#f5f0ff;border-radius:14px;padding:18px 12px;margin:16px 0}
+  .passos{counter-reset:passo;list-style:none;padding:0;margin:14px 0}
+  .passos li{counter-increment:passo;display:flex;gap:14px;padding:12px 0;border-top:1px solid #eef1f8}
+  .passos li::before{content:counter(passo);flex:0 0 32px;height:32px;border-radius:50%;background:#ede9fe;color:#7c3aed;font-weight:800;display:flex;align-items:center;justify-content:center}
+  .passos .conta{font-weight:700;color:#2e1065;white-space:nowrap}
+  table{width:100%;border-collapse:collapse;margin:14px 0;font-size:15px}
+  th,td{border:1px solid #dde3f0;padding:10px 12px;text-align:left}
+  th{background:#f5f0ff;color:#2e1065}
+  .grafico-caixa{background:#fbfbff;border:1px solid #e2d4fb;border-radius:16px;padding:18px;margin:16px 0}
+  canvas{width:100%;height:auto;display:block;background:#fff;border-radius:12px;border:1px solid #eef1f8}
+  .controles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0 6px}
+  .controle label{font-weight:800;color:#2e1065;display:flex;justify-content:space-between}
+  .controle input[type=range]{width:100%;accent-color:#7c3aed}
+  .presets{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+  button{font:inherit;cursor:pointer;border-radius:999px;border:2px solid #7c3aed;background:#fff;color:#7c3aed;font-weight:800;padding:9px 18px}
+  button:hover{background:#7c3aed;color:#fff}
+  button.principal{background:#7c3aed;color:#fff}
+  button.principal:hover{background:#2e1065;border-color:#2e1065}
+  .leitura{background:#2e1065;color:#fff;border-radius:14px;padding:16px 20px;margin-top:14px;font-size:16px}
+  .leitura b{color:#c4b5fd}
+  .questao{border-top:1px solid #eef1f8;padding:16px 0}
+  .questao:first-of-type{border-top:none}
+  .questao .enunciado{font-weight:600}
+  .resposta{display:none;background:#eefbf3;border-left:5px solid #15803d;border-radius:0 12px 12px 0;padding:12px 16px;margin-top:10px}
+  .resposta.aberta{display:block}
+  .quiz-questao{border:2px solid #eef1f8;border-radius:16px;padding:18px;margin:16px 0}
+  .quiz-questao .enunciado{font-weight:700;margin-bottom:10px}
+  .alternativas{display:grid;gap:8px}
+  .alternativa{text-align:left;border:2px solid #dde3f0;color:#141d33;font-weight:600;border-radius:12px;padding:11px 15px;background:#fff}
+  .alternativa:hover{border-color:#7c3aed;background:#f5f0ff;color:#141d33}
+  .alternativa.certa{border-color:#15803d;background:#eefbf3;color:#14532d}
+  .alternativa.errada{border-color:#b91c1c;background:#fef2f2;color:#7f1d1d}
+  .alternativa:disabled{cursor:default;opacity:.85}
+  .feedback{display:none;margin-top:10px;font-size:15px}
+  .feedback.aberto{display:block}
+  #placar{display:none;background:#2e1065;color:#fff;border-radius:16px;padding:22px;text-align:center;font-size:19px;margin-top:18px}
+  #placar b{color:#c4b5fd;font-size:30px}
+  footer{text-align:center;color:#5b657d;padding:10px 20px 40px;font-size:14px}
+  footer a{color:#7c3aed;font-weight:700}
+  @media(max-width:640px){section{padding:20px}.passos .conta{white-space:normal}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="trilha">Álgebra · Equações do 2º grau</div>
+    <h1>Equação do 2º grau</h1>
+    <p>Da situação-problema à fórmula de Bhaskara, passando pela demonstração gráfica: você vai entender <b>o que</b> a equação pergunta, <b>por que</b> a fórmula funciona e <b>como</b> as raízes aparecem no gráfico da parábola.</p>
+  </div>
+</header>
+
+<nav class="sumario"><div class="wrap">
+  <a href="#problema">Problema</a><a href="#conceito">Conceito</a><a href="#incompletas">Incompletas</a>
+  <a href="#bhaskara">Bhaskara</a><a href="#grafico">Gráfico interativo</a><a href="#soma-produto">Soma e produto</a>
+  <a href="#lista">Lista de exercícios</a><a href="#quiz">Quiz final</a>
+</div></nav>
+
+<main class="wrap">
+
+<section id="objetivos">
+  <h2>O que você vai aprender</h2>
+  <div class="objetivos">
+    <div class="objetivo">🎯 Reconhecer uma equação do 2º grau e identificar os coeficientes <b>a</b>, <b>b</b> e <b>c</b>.</div>
+    <div class="objetivo">🧩 Resolver equações incompletas sem fórmula, isolando o <b>x</b>.</div>
+    <div class="objetivo">📐 Usar o discriminante <b>Δ</b> e a fórmula de Bhaskara — sabendo de onde ela vem.</div>
+    <div class="objetivo">📈 Ligar as raízes ao gráfico: onde a parábola corta o eixo x.</div>
+  </div>
+</section>
+
+<section id="problema">
+  <h2><span class="num">1</span>Um problema para começar</h2>
+  <p>Um terreno retangular tem <b>área de 60 m²</b>. O comprimento mede <b>4 m a mais</b> que a largura. Quais são as medidas do terreno?</p>
+  <p>Chamando a largura de <b>x</b>, o comprimento é <b>x + 4</b>. A área é o produto dos dois lados:</p>
+  <div class="formula">x · (x + 4) = 60 &nbsp;⟹&nbsp; x² + 4x − 60 = 0</div>
+  <p>Apareceu o <b>x²</b>: é isso que torna a equação “do 2º grau”. Guardamos o problema — no fim da aula você resolve e descobre que a largura é <b>6 m</b> e o comprimento, <b>10 m</b>. Antes, precisamos das ferramentas.</p>
+</section>
+
+<section id="conceito">
+  <h2><span class="num">2</span>O conceito: forma geral e coeficientes</h2>
+  <p>Uma <b>equação do 2º grau</b> é toda equação que pode ser escrita na forma:</p>
+  <div class="formula">ax² + bx + c = 0, &nbsp;com a ≠ 0</div>
+  <p>Os números <b>a</b>, <b>b</b> e <b>c</b> são os <b>coeficientes</b>. O <b>a</b> nunca pode ser zero: se fosse, o termo x² sumiria e a equação viraria do 1º grau.</p>
+  <table>
+    <tr><th>Equação</th><th>a</th><th>b</th><th>c</th><th>Tipo</th></tr>
+    <tr><td>x² + 4x − 60 = 0</td><td>1</td><td>4</td><td>−60</td><td>Completa</td></tr>
+    <tr><td>2x² − 8x = 0</td><td>2</td><td>−8</td><td>0</td><td>Incompleta (falta c)</td></tr>
+    <tr><td>x² − 25 = 0</td><td>1</td><td>0</td><td>−25</td><td>Incompleta (falta b)</td></tr>
+    <tr><td>−3x² + x + 2 = 0</td><td>−3</td><td>1</td><td>2</td><td>Completa</td></tr>
+  </table>
+  <div class="atencao"><b>Cuidado com o sinal:</b> o coeficiente carrega o sinal que vem antes dele. Em x² − 5x + 6 = 0, temos b = <b>−5</b>, e não 5. Metade dos erros em Bhaskara nasce aqui.</div>
+  <p><b>Raiz</b> (ou solução) é o valor de x que torna a igualdade verdadeira. Como o grau é 2, a equação tem <b>no máximo duas raízes reais</b>.</p>
+</section>
+
+<section id="incompletas">
+  <h2><span class="num">3</span>Equações incompletas: sem fórmula</h2>
+  <h3>Quando falta o c (b ≠ 0): coloque o x em evidência</h3>
+  <p>Exemplo: <b>2x² − 8x = 0</b></p>
+  <ol class="passos">
+    <li><span><span class="conta">x(2x − 8) = 0</span> — fator comum em evidência.</span></li>
+    <li><span>Um produto só é zero se um dos fatores for zero: <span class="conta">x = 0</span> ou <span class="conta">2x − 8 = 0</span>.</span></li>
+    <li><span>Da segunda: <span class="conta">x = 4</span>. Raízes: <b>0 e 4</b>. Repare: quando c = 0, <b>uma raiz é sempre 0</b>.</span></li>
+  </ol>
+  <h3>Quando falta o b: isole o x²</h3>
+  <p>Exemplo: <b>x² − 25 = 0</b> ⟹ x² = 25 ⟹ <b>x = 5 ou x = −5</b>. As raízes são opostas: se um número serve, o seu oposto também serve, porque (−5)² = 5².</p>
+  <div class="atencao"><b>Armadilha clássica:</b> de x² = 25, muita gente responde só x = 5 e perde a raiz −5. Sempre que extrair raiz quadrada dos dois lados, lembre do <b>±</b>.</div>
+</section>
+
+<section id="bhaskara">
+  <h2><span class="num">4</span>Discriminante e fórmula de Bhaskara</h2>
+  <p>Para a equação completa, o primeiro passo é calcular o <b>discriminante</b>:</p>
+  <div class="formula">Δ = b² − 4ac</div>
+  <p>Ele “discrimina”, isto é, separa os casos — antes de qualquer conta, você já sabe quantas raízes reais existem:</p>
+  <table>
+    <tr><th>Discriminante</th><th>Raízes reais</th><th>No gráfico</th></tr>
+    <tr><td><b>Δ &gt; 0</b></td><td>Duas raízes diferentes</td><td>A parábola corta o eixo x em dois pontos</td></tr>
+    <tr><td><b>Δ = 0</b></td><td>Uma raiz (dupla)</td><td>A parábola toca o eixo x em um só ponto</td></tr>
+    <tr><td><b>Δ &lt; 0</b></td><td>Nenhuma raiz real</td><td>A parábola não encosta no eixo x</td></tr>
+  </table>
+  <p>Depois, as raízes saem pela <b>fórmula de Bhaskara</b>:</p>
+  <div class="formula">x = (−b ± √Δ) / 2a</div>
+
+  <h3>Exemplo resolvido: x² − 5x + 6 = 0</h3>
+  <ol class="passos">
+    <li><span>Coeficientes: <span class="conta">a = 1, b = −5, c = 6</span>.</span></li>
+    <li><span><span class="conta">Δ = (−5)² − 4·1·6 = 25 − 24 = 1</span> — positivo: duas raízes.</span></li>
+    <li><span><span class="conta">x = (5 ± √1) / 2 = (5 ± 1) / 2</span>.</span></li>
+    <li><span><span class="conta">x₁ = 6/2 = 3</span> e <span class="conta">x₂ = 4/2 = 2</span>. Conferindo: 3² − 5·3 + 6 = 9 − 15 + 6 = 0 ✓</span></li>
+  </ol>
+
+  <h3>De onde vem a fórmula? (demonstração)</h3>
+  <p>A fórmula não cai do céu: ela nasce de <b>completar o quadrado</b>. Partindo de ax² + bx + c = 0:</p>
+  <ol class="passos">
+    <li><span>Divida tudo por a: <span class="conta">x² + (b/a)x + c/a = 0</span>.</span></li>
+    <li><span>Passe o termo independente: <span class="conta">x² + (b/a)x = −c/a</span>.</span></li>
+    <li><span>Some (b/2a)² aos dois lados para formar um quadrado perfeito: <span class="conta">(x + b/2a)² = (b² − 4ac) / 4a²</span>. Olhe o numerador: é o <b>Δ</b> aparecendo.</span></li>
+    <li><span>Extraia a raiz quadrada (com ±): <span class="conta">x + b/2a = ±√Δ / 2a</span>.</span></li>
+    <li><span>Isole o x: <span class="conta">x = (−b ± √Δ) / 2a</span>. Pronto — é a fórmula. E fica claro por que Δ &lt; 0 não tem raiz real: não existe raiz quadrada real de número negativo.</span></li>
+  </ol>
+</section>
+
+<section id="grafico">
+  <h2><span class="num">5</span>Demonstração gráfica interativa</h2>
+  <p>Toda equação ax² + bx + c = 0 está ligada à função <b>f(x) = ax² + bx + c</b>, cujo gráfico é uma <b>parábola</b>. As raízes da equação são exatamente os pontos em que a parábola <b>corta o eixo x</b> (onde f(x) = 0). Mexa nos controles e observe:</p>
+  <div class="grafico-caixa">
+    <canvas id="parabola" width="860" height="520" aria-label="Gráfico interativo da parábola"></canvas>
+    <div class="controles">
+      <div class="controle"><label>Coeficiente a <span id="va">1</span></label><input type="range" id="sa" min="-3" max="3" step="0.5" value="1"></div>
+      <div class="controle"><label>Coeficiente b <span id="vb">−5</span></label><input type="range" id="sb" min="-8" max="8" step="1" value="-5"></div>
+      <div class="controle"><label>Coeficiente c <span id="vc">6</span></label><input type="range" id="sc" min="-8" max="8" step="1" value="6"></div>
+    </div>
+    <div class="presets">
+      <button onclick="preset(1,-5,6)">Δ &gt; 0 · duas raízes</button>
+      <button onclick="preset(1,-4,4)">Δ = 0 · raiz dupla</button>
+      <button onclick="preset(1,0,4)">Δ &lt; 0 · sem raiz real</button>
+      <button onclick="preset(-1,2,3)">a &lt; 0 · boca para baixo</button>
+    </div>
+    <div class="leitura" id="leitura"></div>
+  </div>
+  <div class="destaque">
+    <b>Como ler o gráfico:</b> o sinal de <b>a</b> decide a concavidade (a &gt; 0, boca para cima; a &lt; 0, boca para baixo). O <b>c</b> é onde a parábola corta o eixo y. O <b>vértice</b> é o ponto mais baixo (ou mais alto) e fica em x<sub>v</sub> = −b/2a — bem no meio das duas raízes, quando elas existem.
+  </div>
+  <p><b>Desafio rápido:</b> ajuste os controles até a parábola tocar o eixo x em um único ponto. O que acontece com o valor de Δ nesse momento?</p>
+</section>
+
+<section id="soma-produto">
+  <h2><span class="num">6</span>Soma e produto das raízes</h2>
+  <p>Sem resolver a equação, dá para saber a soma e o produto das raízes direto dos coeficientes:</p>
+  <div class="formula">x₁ + x₂ = −b/a &nbsp;&nbsp;·&nbsp;&nbsp; x₁ · x₂ = c/a</div>
+  <p>Em x² − 5x + 6 = 0: soma = 5 e produto = 6. Dois números que somam 5 e multiplicam 6? <b>2 e 3</b> — as raízes, de cabeça. Esse atalho resolve muitas equações com coeficientes inteiros e serve para <b>conferir</b> o resultado de Bhaskara.</p>
+  <h3>Voltando ao terreno</h3>
+  <p>x² + 4x − 60 = 0: Δ = 16 + 240 = 256, √Δ = 16, x = (−4 ± 16)/2 ⟹ x = 6 ou x = −10. Largura negativa não existe no problema, então <b>largura 6 m e comprimento 10 m</b> (6 · 10 = 60 ✓). Em problemas de medida, descarte a raiz que não faz sentido no contexto.</p>
+</section>
+
+<section id="lista">
+  <h2><span class="num">7</span>Lista de exercícios</h2>
+  <p>Resolva no caderno e só depois abra a resposta para conferir. A lista segue a ordem da aula: do reconhecimento à aplicação.</p>
+  <div id="exercicios"></div>
+</section>
+
+<section id="quiz">
+  <h2><span class="num">8</span>Quiz final</h2>
+  <p>8 questões de múltipla escolha. Ao tocar em uma alternativa, você recebe a correção na hora, com a explicação.</p>
+  <div id="quiz-caixa"></div>
+  <div id="placar"></div>
+</section>
+
+<section id="resumo">
+  <h2>Resumo para revisar</h2>
+  <table>
+    <tr><th>Ideia</th><th>O que guardar</th></tr>
+    <tr><td>Forma geral</td><td>ax² + bx + c = 0, com a ≠ 0; coeficiente carrega o sinal</td></tr>
+    <tr><td>Incompleta sem c</td><td>x em evidência; uma raiz é 0</td></tr>
+    <tr><td>Incompleta sem b</td><td>isola o x² e lembra do ±</td></tr>
+    <tr><td>Discriminante</td><td>Δ = b² − 4ac decide quantas raízes reais existem</td></tr>
+    <tr><td>Bhaskara</td><td>x = (−b ± √Δ) / 2a</td></tr>
+    <tr><td>Gráfico</td><td>raízes = onde a parábola corta o eixo x; vértice em x<sub>v</sub> = −b/2a</td></tr>
+    <tr><td>Soma e produto</td><td>x₁ + x₂ = −b/a · x₁ · x₂ = c/a</td></tr>
+  </table>
+</section>
+
+</main>
+<footer>Matemática do Prof. Claudio · Álgebra → Equações do 2º grau · <a href="../../index.html">voltar ao site</a></footer>
+
+<script>
+// ---------- Gráfico interativo ----------
+const cv=document.getElementById("parabola"),ctx=cv.getContext("2d");
+const sa=document.getElementById("sa"),sb=document.getElementById("sb"),sc=document.getElementById("sc");
+const fmt=n=>{const v=Math.round(n*100)/100;return String(v).replace(".",",").replace("-","−");};
+function preset(a,b,c){sa.value=a;sb.value=b;sc.value=c;desenhar();}
+function desenhar(){
+  let a=parseFloat(sa.value),b=parseFloat(sb.value),c=parseFloat(sc.value);
+  if(a===0){a=sa.value=0.5;}
+  document.getElementById("va").textContent=fmt(a);
+  document.getElementById("vb").textContent=fmt(b);
+  document.getElementById("vc").textContent=fmt(c);
+  const W=cv.width,H=cv.height,xmin=-7,xmax=7,ymin=-9,ymax=11;
+  const X=x=>(x-xmin)/(xmax-xmin)*W, Y=y=>H-(y-ymin)/(ymax-ymin)*H;
+  ctx.clearRect(0,0,W,H);
+  ctx.strokeStyle="#eef1f8";ctx.lineWidth=1;ctx.fillStyle="#8a93a8";ctx.font="13px system-ui";
+  for(let gx=Math.ceil(xmin);gx<=xmax;gx++){ctx.beginPath();ctx.moveTo(X(gx),0);ctx.lineTo(X(gx),H);ctx.stroke();if(gx!==0)ctx.fillText(gx,X(gx)+3,Y(0)+16);}
+  for(let gy=Math.ceil(ymin);gy<=ymax;gy++){ctx.beginPath();ctx.moveTo(0,Y(gy));ctx.lineTo(W,Y(gy));ctx.stroke();if(gy!==0)ctx.fillText(gy,X(0)+5,Y(gy)-4);}
+  ctx.strokeStyle="#5b657d";ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.stroke();
+  ctx.beginPath();ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke();
+  ctx.fillStyle="#5b657d";ctx.fillText("x",W-16,Y(0)-8);ctx.fillText("y",X(0)+8,16);
+  ctx.strokeStyle="#7c3aed";ctx.lineWidth=3.5;ctx.beginPath();let comecou=false;
+  for(let px=0;px<=W;px+=2){
+    const x=xmin+(xmax-xmin)*px/W,y=a*x*x+b*x+c;
+    if(y<ymin-2||y>ymax+2){comecou=false;continue;}
+    if(!comecou){ctx.moveTo(px,Y(y));comecou=true;}else ctx.lineTo(px,Y(y));
+  }
+  ctx.stroke();
+  const delta=b*b-4*a*c,xv=-b/(2*a),yv=a*xv*xv+b*xv+c;
+  const ponto=(x,y,cor,rotulo)=>{ctx.fillStyle=cor;ctx.beginPath();ctx.arc(X(x),Y(y),6,0,7);ctx.fill();
+    ctx.fillStyle="#141d33";ctx.font="bold 14px system-ui";ctx.fillText(rotulo,X(x)+10,Y(y)-10);};
+  let raizesTxt;
+  if(delta>0){
+    const r1=(-b-Math.sqrt(delta))/(2*a),r2=(-b+Math.sqrt(delta))/(2*a);
+    ponto(r1,0,"#db2777","x₁ = "+fmt(r1));ponto(r2,0,"#db2777","x₂ = "+fmt(r2));
+    raizesTxt="duas raízes reais: <b>x₁ = "+fmt(r1)+"</b> e <b>x₂ = "+fmt(r2)+"</b> (pontos rosas, onde a parábola corta o eixo x)";
+  }else if(delta===0){
+    ponto(xv,0,"#db2777","x = "+fmt(xv));
+    raizesTxt="uma raiz real dupla: <b>x = "+fmt(xv)+"</b> (a parábola só toca o eixo x)";
+  }else{
+    raizesTxt="<b>nenhuma raiz real</b> (a parábola não encosta no eixo x)";
+  }
+  if(yv>=ymin&&yv<=ymax)ponto(xv,yv,"#0e7c5b","vértice ("+fmt(xv)+", "+fmt(yv)+")");
+  const sinal=t=>t<0?"− "+fmt(-t):"+ "+fmt(t);
+  document.getElementById("leitura").innerHTML=
+    "f(x) = <b>"+fmt(a)+"x² "+sinal(b)+"x "+sinal(c)+"</b> &nbsp;·&nbsp; Δ = "+fmt(b)+"² − 4·("+fmt(a)+")·("+fmt(c)+") = <b>"+fmt(delta)+"</b><br>"+
+    "Concavidade para <b>"+(a>0?"cima (a &gt; 0)":"baixo (a &lt; 0)")+"</b> · corta o eixo y em <b>"+fmt(c)+"</b> · "+raizesTxt+".";
+}
+[sa,sb,sc].forEach(el=>el.addEventListener("input",desenhar));
+desenhar();
+
+// ---------- Lista de exercícios ----------
+const EXERCICIOS=[
+  ["Identifique os coeficientes a, b e c de −2x² + 7x − 3 = 0.",
+   "a = −2, b = 7, c = −3. Lembre: o coeficiente carrega o sinal."],
+  ["Resolva x² − 49 = 0.",
+   "x² = 49 ⟹ x = 7 ou x = −7."],
+  ["Resolva 3x² − 12x = 0.",
+   "x(3x − 12) = 0 ⟹ x = 0 ou x = 4."],
+  ["Calcule o discriminante de x² + 2x + 5 = 0 e diga quantas raízes reais ela tem.",
+   "Δ = 4 − 20 = −16 &lt; 0: nenhuma raiz real; a parábola não corta o eixo x."],
+  ["Resolva x² − 7x + 10 = 0 usando Bhaskara.",
+   "Δ = 49 − 40 = 9; x = (7 ± 3)/2 ⟹ x = 5 ou x = 2."],
+  ["Resolva 2x² − 3x − 2 = 0.",
+   "Δ = 9 + 16 = 25; x = (3 ± 5)/4 ⟹ x = 2 ou x = −1/2."],
+  ["Sem resolver, determine a soma e o produto das raízes de x² + 6x − 7 = 0. Depois, encontre as raízes de cabeça.",
+   "Soma = −6 e produto = −7: os números são 1 e −7 (1 + (−7) = −6; 1 · (−7) = −7)."],
+  ["A parábola de f(x) = x² − 6x + 8 corta o eixo x em quais pontos? E qual é o vértice?",
+   "Raízes: Δ = 36 − 32 = 4, x = (6 ± 2)/2 ⟹ 2 e 4; corta em (2, 0) e (4, 0). Vértice: x<sub>v</sub> = 3, f(3) = −1 ⟹ V(3, −1)."],
+  ["Um número somado ao seu quadrado resulta em 30. Que número é esse?",
+   "x² + x − 30 = 0; Δ = 1 + 120 = 121; x = (−1 ± 11)/2 ⟹ x = 5 ou x = −6. Confira: 25 + 5 = 30 e 36 − 6 = 30."],
+  ["Um retângulo tem lados x e x + 3 e área 40 cm². Determine os lados.",
+   "x² + 3x − 40 = 0; Δ = 9 + 160 = 169; x = (−3 ± 13)/2 ⟹ x = 5 (descarta-se −8). Lados: 5 cm e 8 cm."]
+];
+document.getElementById("exercicios").innerHTML=EXERCICIOS.map((e,i)=>
+  '<div class="questao"><p class="enunciado">'+(i+1)+'. '+e[0]+'</p>'+
+  '<button onclick="this.nextElementSibling.classList.toggle(\'aberta\');this.textContent=this.nextElementSibling.classList.contains(\'aberta\')?\'Esconder resposta\':\'Mostrar resposta\'">Mostrar resposta</button>'+
+  '<div class="resposta">'+e[1]+'</div></div>').join("");
+
+// ---------- Quiz final ----------
+const QUIZ=[
+  {p:"Na equação 3x² − 5x + 2 = 0, os coeficientes são:",
+   a:["a = 3, b = 5, c = 2","a = 3, b = −5, c = 2","a = −5, b = 3, c = 2","a = 3, b = −5, c = −2"],certa:1,
+   e:"O coeficiente carrega o sinal: b = −5."},
+  {p:"As raízes de x² − 36 = 0 são:",
+   a:["x = 6","x = 36 e x = −36","x = 6 e x = −6","não tem raiz real"],certa:2,
+   e:"x² = 36 ⟹ x = ±6. Não esqueça a raiz negativa."},
+  {p:"Uma raiz de 5x² + 10x = 0 é 0. A outra é:",
+   a:["2","−2","10","−10"],certa:1,
+   e:"x(5x + 10) = 0 ⟹ 5x = −10 ⟹ x = −2."},
+  {p:"Se Δ &lt; 0, a equação do 2º grau:",
+   a:["tem duas raízes iguais","tem duas raízes diferentes","não tem raízes reais","tem raiz igual a zero"],certa:2,
+   e:"Não existe raiz quadrada real de número negativo; a parábola não corta o eixo x."},
+  {p:"O discriminante de x² − 4x + 4 = 0 vale:",
+   a:["16","8","0","−16"],certa:2,
+   e:"Δ = (−4)² − 4·1·4 = 16 − 16 = 0: raiz dupla x = 2."},
+  {p:"As raízes de x² − 9x + 20 = 0 são:",
+   a:["4 e 5","−4 e −5","2 e 10","9 e 20"],certa:0,
+   e:"Soma 9 e produto 20: 4 e 5. Por Bhaskara: Δ = 81 − 80 = 1, x = (9 ± 1)/2."},
+  {p:"A parábola de f(x) = −x² + 4x − 3 tem concavidade para baixo porque:",
+   a:["c = −3","b = 4","a = −1 &lt; 0","Δ &gt; 0"],certa:2,
+   e:"Quem decide a concavidade é o sinal de a."},
+  {p:"Um quadrado de lado x tem área igual ao seu perímetro somado a 12. A equação e o lado são:",
+   a:["x² − 4x − 12 = 0; lado 6","x² + 4x − 12 = 0; lado 2","x² − 4x + 12 = 0; sem solução","4x² − x − 12 = 0; lado 3"],certa:0,
+   e:"x² = 4x + 12 ⟹ x² − 4x − 12 = 0; Δ = 16 + 48 = 64, x = (4 ± 8)/2 ⟹ x = 6 (descarta-se −2)."}
+];
+let respondidas=0,acertos=0;
+document.getElementById("quiz-caixa").innerHTML=QUIZ.map((q,i)=>
+  '<div class="quiz-questao"><p class="enunciado">'+(i+1)+'. '+q.p+'</p><div class="alternativas">'+
+  q.a.map((alt,j)=>'<button class="alternativa" onclick="responder(this,'+i+','+j+')">'+'ABCD'[j]+') '+alt+'</button>').join("")+
+  '</div><div class="feedback" id="fb'+i+'"></div></div>').join("");
+function responder(botao,i,j){
+  const q=QUIZ[i],caixa=botao.parentElement;
+  [...caixa.children].forEach((b,k)=>{b.disabled=true;if(k===q.certa)b.classList.add("certa");});
+  const acertou=j===q.certa;
+  if(!acertou)botao.classList.add("errada");
+  const fb=document.getElementById("fb"+i);
+  fb.innerHTML=(acertou?"✅ <b>Isso mesmo!</b> ":"❌ <b>Não foi dessa vez.</b> ")+q.e;
+  fb.classList.add("aberto");
+  respondidas++;if(acertou)acertos++;
+  if(respondidas===QUIZ.length){
+    const placar=document.getElementById("placar");
+    const msg=acertos===QUIZ.length?"Perfeito! Você dominou a equação do 2º grau. 🏆":
+      acertos>=6?"Muito bem! Só revisar os detalhes que escaparam.":
+      acertos>=4?"Bom começo — volte às seções da aula e tente de novo.":
+      "Sem pressa: releia a aula com calma, mexa no gráfico interativo e refaça o quiz.";
+    placar.innerHTML="Você acertou<br><b>"+acertos+" de "+QUIZ.length+"</b><br>"+msg;
+    placar.style.display="block";
+    placar.scrollIntoView({behavior:"smooth",block:"center"});
+  }
+}
+</script>
+</body>
+</html>
