@@ -1050,6 +1050,11 @@ function tipoArquivo(nome){
   if(n.startsWith("resumo"))return"Resumo";
   return"Material";
 }
+function linkArquivo(a,caminho){
+  // HTML abre como página do site; os demais arquivos abrem/baixam direto.
+  if(/\.html?$/i.test(a.name))return"https://"+OWNER+".github.io/"+REPO+"/"+caminho+"/"+encodeURIComponent(a.name);
+  return a.download_url;
+}
 async function abrir(caminho){
   const d=DADOS.find(x=>x.caminho===caminho);
   const caixa=document.getElementById("detalhe");
@@ -1069,7 +1074,7 @@ async function abrir(caminho){
     if(!r.ok)throw new Error(r.status);
     const arquivos=(await r.json()).filter(a=>a.type==="file"&&a.name!==".gitkeep");
     alvo.innerHTML=arquivos.length?arquivos.map(a=>
-      '<div class="arquivo"><a href="'+a.download_url+'" target="_blank" rel="noopener">📄 '+a.name+'</a><span class="tipo">'+tipoArquivo(a.name)+'</span></div>').join("")
+      '<div class="arquivo"><a href="'+linkArquivo(a,caminho)+'" target="_blank" rel="noopener">📄 '+a.name+'</a><span class="tipo">'+tipoArquivo(a.name)+'</span></div>').join("")
       :'<p class="vazio">Ainda não há arquivos neste assunto. Use o botão verde acima para enviar o primeiro — por exemplo, a lista de exercícios.</p>';
   }catch(e){
     alvo.innerHTML='<p class="vazio">Não consegui listar os arquivos agora (o repositório pode ainda não estar publicado). Depois de publicado, os arquivos enviados aparecem aqui automaticamente.</p>';
