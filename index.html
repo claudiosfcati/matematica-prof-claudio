@@ -32,7 +32,7 @@ header p{margin:0;opacity:.94;max-width:700px;line-height:1.6;font-size:17px}
 .resultado:first-child{border-top:none}
 .resultado:hover,.resultado.foco{background:#eef4ff}
 .resultado .selo{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:#eef4ff;color:var(--azul)}
-.resultado .selo.sub{background:#f5f0ff;color:#7c3aed}
+.resultado .selo-sub{background:#f5f0ff;color:#7c3aed}
 .resultado .nome{font-weight:800}
 .resultado .trilha{color:var(--suave);font-size:13px}
 .resultados .rodape{padding:9px 16px;color:var(--suave);font-size:13px;font-weight:600;background:#f8faff}
@@ -1056,21 +1056,21 @@ function mostrarResultados(){
   for(const d of DADOS){
     if(buscaCasa(norm(d.titulo+" "+d.assunto),termo))
       achados.push({tipo:"assunto",nome:d.titulo,trilha:d.assunto,caminho:d.caminho,sub:null,
-                    pontos:norm(d.titulo).startsWith(termo)?0:2});
+                    pontos:buscaCasa(d.titulo,termo.split(" ")[0])?0:2,ordem:0});
     (d.subassuntos||[]).forEach((sub,i)=>{
       if(buscaCasa(sub.titulo+" "+d.titulo,termo)&&termo.split(" ").some(tok=>buscaCasa(sub.titulo,tok)))
         achados.push({tipo:"sub",nome:sub.titulo,
                       trilha:d.assunto+" › "+d.titulo+" › "+String(i+1).padStart(2,"0"),
                       caminho:d.caminho,sub:sub.caminho,
-                      pontos:norm(sub.titulo).startsWith(termo)?1:3});
+                      pontos:norm(sub.titulo).startsWith(termo)?1:3,ordem:i});
     });
   }
-  achados.sort((x,y)=>x.pontos-y.pontos||x.nome.localeCompare(y.nome,"pt-BR"));
+  achados.sort((x,y)=>x.pontos-y.pontos||x.trilha.localeCompare(y.trilha,"pt-BR")||x.ordem-y.ordem);
   resultadosAtuais=achados.slice(0,12);
   if(!resultadosAtuais.length){caixa.className="resultados";caixa.innerHTML="";return;}
   caixa.className="resultados aberto";
   caixa.innerHTML='<div class="caixa">'+resultadosAtuais.map((r,i)=>
-    '<button class="resultado" data-i="'+i+'"><span class="selo'+(r.tipo==="sub"?" sub":"")+'">'+
+    '<button class="resultado" data-i="'+i+'"><span class="selo'+(r.tipo==="sub"?" selo-sub":"")+'">'+
     (r.tipo==="sub"?"Subassunto":"Assunto")+'</span><span><span class="nome">'+escHtml(r.nome)+
     '</span><br><span class="trilha">'+escHtml(r.trilha)+'</span></span></button>').join("")+
     '<div class="rodape">'+achados.length+' resultado(s) — toque para abrir direto'+
